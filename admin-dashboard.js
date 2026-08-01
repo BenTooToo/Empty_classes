@@ -89,7 +89,7 @@ fileLinks.forEach((link) => {
 
         interruptDialog.onsubmit = (submitEvent) => {
           submitEvent.preventDefault();
-          if (secretInput.value !== "pieux") {
+          if (!["pieux", "pleux"].includes(secretInput.value)) {
             secretMessage.textContent = "密匙错误";
             secretInput.value = "";
             secretInput.focus();

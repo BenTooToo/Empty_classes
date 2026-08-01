@@ -6,13 +6,13 @@ const unlockPanel = document.querySelector("#hashUnlockPanel");
 const loadingPanel = document.querySelector("#hashLoadingPanel");
 const toolPanel = document.querySelector("#hashToolPanel");
 const lockoutPanel = document.querySelector("#hashLockoutPanel");
+const lockoutHint = document.querySelector("#hashLockoutHint");
 const recoveryInput = document.querySelector("#hashRecoveryInput");
 const recoverySuccess = document.querySelector("#hashRecoverySuccess");
 const jumpscare = document.querySelector("#hashJumpscare");
 const dateForm = document.querySelector("#hashDateForm");
 const dateInput = document.querySelector("#hashDateInput");
 const hashOutput = document.querySelector("#hashOutput");
-const maxHashInputLength = 8;
 const digits = ["", "", "", ""];
 const diaryDatePassword = "20160304";
 const fixedPassword = "6D3F8A91C4E72B0F9A5D13E8B6C0472AD9F01C35E8B64A7F2D0C93B18E5A4F6D";
@@ -73,7 +73,18 @@ function clearPin() {
   pinInputs[0].focus();
 }
 
-function showPinError() {
+function countIncorrectPinDigits(attempt) {
+  return Array.from(unlockCode).reduce((count, digit, index) => {
+    return count + (attempt[index] === digit ? 0 : 1);
+  }, 0);
+}
+
+function getPinErrorMessage(incorrectCount) {
+  return `当前还有 ${incorrectCount} 位数字不正确`;
+}
+
+function showPinError(incorrectCount) {
+  pinError.textContent = getPinErrorMessage(incorrectCount);
   pinError.hidden = false;
   window.setTimeout(() => {
     pinError.hidden = true;
@@ -81,8 +92,9 @@ function showPinError() {
   clearPin();
 }
 
-function lockPasswordConsole() {
+function lockPasswordConsole(incorrectCount) {
   consoleLocked = true;
+  lockoutHint.textContent = `本次密码还有 ${incorrectCount} 位数字不正确。`;
   unlockPanel.hidden = true;
   loadingPanel.hidden = true;
   toolPanel.hidden = true;
@@ -187,24 +199,27 @@ function validatePin() {
     return;
   }
 
-  if (digits.join("") === unlockCode) {
+  const attempt = digits.join("");
+  const incorrectCount = countIncorrectPinDigits(attempt);
+
+  if (incorrectCount === 0) {
     openHashTool();
     return;
   }
 
   if (lockProgramDisabled) {
-    showPinError();
+    showPinError(incorrectCount);
     return;
   }
 
   failedAttempts += 1;
 
   if (failedAttempts >= 3) {
-    lockPasswordConsole();
+    lockPasswordConsole(incorrectCount);
     return;
   }
 
-  showPinError();
+  showPinError(incorrectCount);
 }
 
 pinInputs.forEach((input, index) => {
@@ -269,8 +284,8 @@ dateForm.addEventListener("submit", async (event) => {
 
   const inputValue = dateInput.value.trim();
 
-  if (Array.from(inputValue).length !== maxHashInputLength) {
-    hashOutput.textContent = "请输入8个字";
+  if (!/^\d{8}$/.test(inputValue)) {
+    hashOutput.textContent = "请输入八位数字";
     return;
   }
 

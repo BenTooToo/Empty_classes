@@ -1,3 +1,6 @@
+const windowCharacterScreenshot = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAiBAMAAADIaRbxAAAAMFBMVEUrPV3h0afv5b7j0bMuOEbVzrofM1A+Sli9wLJQXWSjpqjW1M5oc4U7SW+Cjp+zvcS7dbWBAAAACXBIWXMAAAsTAAALEwEAmpwYAAAB9klEQVR42jXSz2sTQRQH8HdYJhR2CusieF7/gu0QKHrJYSAUBNGwEAzoHMKKkMgeloTCQqkSWE/dQ0hILYiHQhuLnoLaOTSHRIzFsAfpLa2HSAil60motmSdyY8HszN8ePv2uzBAiKlpxLfEU9dN7YYBhGRM7VGvm9H0JCFSkpZlJV/RDYuIU8YUcpfzHP+cus+tHOcWEdKUdR0WpnvzpWEAlYXs2U6/rhjg5GkKAJBcjHWFMFwGSLhpZxBiGByLOfjsaBKeV1oXrB//VaSws4MT5L3wHax4Y6UrBDBFiuu9O3CpU8S/hJQgX94eozf8cZXB84di8hDWfx91nl1x/q+NXt8WPR+dfvO968l4UXj+QPQcArgyjKgwUZH/9SSwKQBDyGYwk2wNNxoO7jUaOyX8xxRvrQbq3iRQP1z6cRtXtKkU+LXN+lEUfUlsSrkVFA7bDNl5qrYXou47iKESOu3gqdx0oJoKT6OaezxczMHVNVAnsJYdpqeSranj5ncEbNvqCJF5guV46wLo0pU1TMx6gmKvjiC/tLsQv7Y8ooNQgQ3+c95TK4xKxW8juNdsz6UOIeAQ2I/6yVyqtsvEp5Biw0JovTwoy4Kn08x3XC+O40vf97c66U2ZZ7W+kxPXg2SS1v76W9mj51oteal0QrKfDG3F+A9ti9nNcqANQAAAAABJRU5ErkJggg==";
+const classroomBlackboardStarScreenshot = "data:image/webp;base64,UklGRiYCAABXRUJQVlA4IBoCAAAwCwCdASpGAEYAPlUqkEajoqGhIUtQcAqJaQDRDlU6EfDXzMPKc+A9CUces4gwipsXSy2rri0XObqyh8qPSeUd4ypoyF3RJPSGCGqwjtAzL0zlzUCHL/gCzvzsYF8HybVv0AD+/mE0P5IDJhstIa4Qn//L0LF/9CptcaBSiLc99aRB+cGGF0RQw3fxOIsy7i7h/ghtjqEBVDWQhX+r/uNeMIh+/0comPTwI/j3t8XFQiqnI6AqlfxqkEtwZtNCVcoXQB78ICmmrM5IRrPds7Qswd06PR4LfoZgsjBU2L8CA/Rd3iw8VnkRjTxRT2N0Ob2P9l/dhe17shVqFIRusqQRtBL55kz575co7gztTkZvNIJfjxzqabqV0Wh15DoNvZ0cNZUlMuJz/ZAde3/vJV3fdJzrcUG0ATFafwYheMp9o+OPIFz7cTtOWmH7D5/bfXXyfonqOwTvxYryBoLhTMpVJYpJ4786hkObf5Rn9u+5L/qUNZ1qQqjAq+8E1n0mBbiytM2PuWSYiwD6WtbLizLUd+586KnddrOlA31urpjEuIGEHUvdAVfl/8qu+V6F/jxdCnJZJiA/99tHXEJhz0hkOxI4h1diUCXbuHrON9k5bbApu71vUhI11eVetogC425uwBhWJ/5iNIBVYuHle0xcneyadBEs2vW4TAlzIqKs9gjiqLibH76oRBg+qpTOfgV9lnMUitt/AAAA";
+
 const searchRecords = [
   {
     title: "黑箱同城论坛",
@@ -131,6 +134,37 @@ const searchRecords = [
     keys: ["奥摩耶他降魂仪式", "奥摩耶他", "降魂仪式","降魂"]
   },
   
+  {
+    title: "绐楀瓧_鍥惧儚缂撳瓨_0x07",
+    type: "鏂囦欢绫诲瀷锛歠mg/x-绉佹湁",
+    keys: ["窗下的花朵"],
+    text: "鈿犳棫缂撳瓨涓嶅彲璇伙紝绱㈠紩鐗囨宸叉崯鍧忋€?",
+    image: windowCharacterScreenshot,
+    imageAlt: "主页截图中裁出的“窗”字"
+  },
+  {
+    title: "鏁欏_star-map_04.dat",
+    type: "application/x-鏈煡",
+    href: null,
+    keys: ["教室里的星星"],
+    text: "鏄熷浘绱㈠紩宸叉崯鍧忥紝浠呭墿涓€鏉℃暀瀹よ褰曘€?",
+    image: classroomBlackboardStarScreenshot,
+    imageAlt: "教室合照中黑板上的粉笔星星"
+  },
+  {
+    title: "life_record_deleted_11.bak",
+    type: "鏂囦欢绫诲瀷锛氬凡鍒犻櫎",
+    href: "pages/29-ghost-girl-news.html",
+    keys: ["逝去的生命"],
+    text: "璁板綍鐘舵€侊細00000000 / 鐢熷懡淇″彿涓㈠け銆?"
+  },
+  {
+    title: "admin_override_tyrant.sys",
+    type: "鏂囦欢绫诲瀷锛氭潈闄愭湭鐭?",
+    href: "pages/09-student-roster.html?view=dark",
+    keys: ["冷血的暴君"],
+    text: "鎷掔粷璁块棶銆傛帶鍒跺眰淇℃伅宸茶瑕嗙洊銆?"
+  },
 ];
 
 const form = document.querySelector("#siteSearch");
@@ -152,8 +186,11 @@ function renderEmpty(message) {
 function renderResults(query, matches) {
   const items = matches.map((item) => `
     <li>
-      <a href="${item.href}" target="_blank" rel="noopener">${item.title}</a>
+      ${item.href
+        ? `<a href="${item.href}" target="_blank" rel="noopener">${item.title}</a>`
+        : `<strong class="search-result-title">${item.title}</strong>`}
       <span>${item.type}</span>
+      ${item.image ? `<img class="search-result-clue-image${item.image === windowCharacterScreenshot ? " is-rotated" : ""}" src="${item.image}" alt="${item.imageAlt || ""}">` : ""}
       ${item.text ? `<p>${item.text}</p>` : ""}
     </li>
   `).join("");

@@ -28,7 +28,7 @@
             <input class="pin-box" id="pinDigit4" type="text" inputmode="numeric" maxlength="1" aria-label="第 4 位密码">
           </div>
           <button type="submit">解锁</button>
-          <p class="pin-error" id="pinError" role="status" aria-live="polite" hidden>密码错误</p>
+          <p class="pin-error" id="pinError" role="status" aria-live="polite" hidden></p>
         </form>
       </section>
 
@@ -40,6 +40,7 @@
       <section class="hash-lockout-panel" id="hashLockoutPanel" hidden aria-labelledby="hashLockoutTitle">
         <h2 id="hashLockoutTitle">安全警告</h2>
         <div class="hash-lockout-console">
+          <p class="pin-error" id="hashLockoutHint" role="status"></p>
           <p>请输入单词 <code>unlock</code> 来重新尝试输入密码</p>
           <label for="hashRecoveryInput">恢复指令</label>
           <input id="hashRecoveryInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="输入恢复指令">
@@ -50,7 +51,7 @@
         <h2 id="hashToolTitle">哈希生成器</h2>
         <form class="hash-date-form" id="hashDateForm" autocomplete="off">
           <div class="hash-date-row">
-            <input id="hashDateInput" name="hashDateInput" type="text" maxlength="8" placeholder="例如：19870618" aria-label="生成器输入（必须为 8 个字）" data-history-key="hash-date">
+            <input id="hashDateInput" name="hashDateInput" type="text" inputmode="numeric" maxlength="8" placeholder="例如：19870618" aria-label="生成器输入（必须为八位数字）" data-history-key="hash-date">
             <button type="submit">生成</button>
           </div>
         </form>

@@ -1124,6 +1124,63 @@ body.photo-lightbox-open {
   vertical-align: middle;
 }
 
+.roster-dark-page {
+  min-height: 100vh;
+  background: #090b0e;
+  color: #c8cbd0;
+}
+
+.roster-dark-page .page-shell {
+  border-color: #3f2028;
+  background: #12161b;
+  box-shadow: 0 0 34px rgba(116, 12, 31, 0.24);
+}
+
+.roster-dark-page .site-header,
+.roster-dark-page .site-footer,
+.roster-dark-page .panel,
+.roster-dark-page .roster-table-wrap {
+  border-color: #4b2730;
+  background: #171b21;
+  color: #c8cbd0;
+}
+
+.roster-dark-page .site-home-link,
+.roster-dark-page .roster-panel h2,
+.roster-dark-page .key-roster-row {
+  color: #e9b3bc;
+}
+
+.roster-dark-page .roster-panel h2 {
+  border-color: #5e2b36;
+  background: #24171c;
+}
+
+.roster-dark-page .site-status-bar,
+.roster-dark-page .roster-table th {
+  border-color: #5e2b36;
+  background: #24171c;
+  color: #f0c5cc;
+}
+
+.roster-dark-page .roster-table td,
+.roster-dark-page .roster-table th {
+  border-color: #443037;
+}
+
+.roster-dark-page .roster-table tbody tr:nth-child(even) {
+  background: #1d2026;
+}
+
+.roster-dark-page .roster-table tbody tr:hover {
+  background: #302026;
+}
+
+.roster-dark-page .article-copy,
+.roster-dark-page .site-footer {
+  color: #8f9298;
+}
+
 .diary-paper-page {
   min-height: 100vh;
   margin: 0;
@@ -1263,7 +1320,8 @@ body.photo-lightbox-open {
   border-bottom: 1px dotted #b9ad84;
 }
 
-.result-list a {
+.result-list a,
+.result-list .search-result-title {
   display: block;
   margin-bottom: 2px;
   font-weight: 700;
@@ -1278,6 +1336,22 @@ body.photo-lightbox-open {
   padding: 2px 0 0;
   color: #3d382d;
   font-size: 13px;
+}
+
+.search-result-clue-image {
+  display: block;
+  width: 54px;
+  height: 54px;
+  margin: 13px 0 10px 8px;
+  border: 1px solid #94865f;
+  box-shadow: 2px 3px 0 rgba(60, 49, 30, 0.2);
+  image-rendering: auto;
+  object-fit: cover;
+  transform-origin: center;
+}
+
+.search-result-clue-image.is-rotated {
+  transform: rotate(90deg);
 }
 
 .site-footer {
@@ -2183,6 +2257,41 @@ body.photo-lightbox-open {
 
 .theme-dark .role-file-list a:visited {
   color: #c68b94;
+}
+
+.role-file-attachments {
+  margin: 3px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.role-file-list .role-file-attachments li {
+  min-height: 0;
+  padding: 4px 0 0 22px;
+  border-bottom: 0;
+}
+
+.role-file-attachments a {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.role-file-attachments a::before {
+  flex: 0 0 auto;
+  color: #66788a;
+  content: "└─";
+}
+
+.role-file-attachment-name {
+  text-decoration: underline;
+}
+
+.theme-dark .role-file-attachments a::before {
+  color: #8f666e;
 }
 
 .role-file-loading-overlay {

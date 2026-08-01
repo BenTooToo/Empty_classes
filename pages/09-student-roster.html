@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>学生名单</title>
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=20260801-clues5">
 </head>
 <body>
   <div class="page-shell">
@@ -413,6 +413,12 @@
       <p class="footer-meta">建议使用 1024×768 分辨率浏览。部分早期资料仍在整理。<span class="page-index-note">5/33</span></p>
     </footer>
   </div>
+  <script>
+    if (new URLSearchParams(window.location.search).get("view") === "dark") {
+      document.body.classList.add("roster-dark-page");
+      document.title = "学生名单 · 黑暗版本";
+    }
+  </script>
   <script src="../pagination.js"></script>
 </body>
 </html>
