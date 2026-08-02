@@ -2,6 +2,29 @@ const fileLinks = document.querySelectorAll(".role-file-list a");
 const exitLinks = document.querySelectorAll(".role-admin-exit");
 const loadingOverlay = document.createElement("div");
 const logoutOverlay = document.createElement("div");
+const unlockStorageKeys = {
+  hash: "hash-tool-unlocked",
+  "soul-return": "soul-return-unlocked"
+};
+
+function isPermanentlyUnlocked(storageKey) {
+  try {
+    return window.localStorage.getItem(storageKey) === "true";
+  } catch (error) {
+    return false;
+  }
+}
+
+function updateFileLockStatuses() {
+  document.querySelectorAll("[data-lock-status]").forEach((status) => {
+    const storageKey = unlockStorageKeys[status.dataset.lockStatus];
+    const unlocked = storageKey && isPermanentlyUnlocked(storageKey);
+    status.textContent = unlocked ? "已解锁" : "已上锁";
+    status.classList.toggle("is-unlocked", Boolean(unlocked));
+  });
+}
+
+updateFileLockStatuses();
 
 loadingOverlay.className = "role-file-loading-overlay";
 loadingOverlay.hidden = true;
@@ -74,6 +97,7 @@ fileLinks.forEach((link) => {
 
     const href = link.href;
     const isSoulReturnLog = new URL(href).pathname.endsWith("/admin-soul-return-game.html");
+    const soulReturnUnlocked = isPermanentlyUnlocked(unlockStorageKeys["soul-return"]);
     const duration = 1500;
     const startedAt = performance.now();
 
@@ -81,7 +105,7 @@ fileLinks.forEach((link) => {
       const progress = Math.min((now - startedAt) / duration, 1);
       loadingRing.style.setProperty("--file-progress", `${progress * 360}deg`);
 
-      if (isSoulReturnLog && progress >= 0.5) {
+      if (isSoulReturnLog && !soulReturnUnlocked && progress >= 0.5) {
         loadingRing.style.setProperty("--file-progress", "180deg");
         loadingText.textContent = "读取在 50% 处发生故障";
         interruptDialog.hidden = false;
@@ -96,7 +120,8 @@ fileLinks.forEach((link) => {
             return;
           }
 
-          sessionStorage.setItem("soulReturnUnlocked", "true");
+          window.localStorage.setItem(unlockStorageKeys["soul-return"], "true");
+          updateFileLockStatuses();
           interruptDialog.hidden = true;
           loadingText.textContent = "密匙正确，继续读取文件...";
           const resumedAt = performance.now();
@@ -128,6 +153,9 @@ fileLinks.forEach((link) => {
     window.requestAnimationFrame(updateProgress);
   });
 });
+
+window.addEventListener("pageshow", updateFileLockStatuses);
+window.addEventListener("storage", updateFileLockStatuses);
 
 exitLinks.forEach((link) => {
   link.addEventListener("click", (event) => {

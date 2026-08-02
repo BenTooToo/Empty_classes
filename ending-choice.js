@@ -2,6 +2,12 @@ const storyText = document.querySelector("#endingChoiceText");
 const options = document.querySelector("#endingChoiceOptions");
 const hint = document.querySelector("#endingChoiceHint");
 
+try {
+  window.localStorage.setItem("zhetang6_true_ending_reached_v1", "true");
+} catch {
+  // 本地存储不可用时仍允许玩家继续逆转仪式。
+}
+
 const intro = [
   "你，是肖青。",
   "你是仪式的参与者，是被抛弃者，是失忆者，更是探索者。",

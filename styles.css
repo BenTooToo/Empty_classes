@@ -537,6 +537,30 @@ h1 {
   color: #fff8df;
 }
 
+.new-player-objective {
+  margin: 16px 0 2px;
+  padding: 10px 12px;
+  border-left: 4px solid #8d2c20;
+  background: #fff4b8;
+  color: #572018;
+  line-height: 1.8;
+}
+
+.new-player-objective strong {
+  display: block;
+  margin-top: 4px;
+  font-weight: 800;
+  text-decoration-line: underline;
+  text-decoration-color: #b33a28;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.25em;
+}
+
+.new-player-objective span {
+  color: #9e1f16;
+  font-size: 1.08em;
+}
+
 .old-nav a:hover {
   background: #7c1f1f;
 }
@@ -567,10 +591,10 @@ h1 {
 
 .layout {
   display: grid;
-  grid-template-columns: 190px minmax(0, 1fr) 248px;
+  grid-template-columns: minmax(0, 1fr) 248px;
   grid-template-areas:
-    "left content right"
-    "guestbook guestbook right";
+    "content right"
+    "guestbook right";
   gap: 10px;
   align-items: start;
   padding: 10px;
@@ -1226,6 +1250,10 @@ body.photo-lightbox-open {
   margin: 0;
   font-size: 25px;
   line-height: 2;
+}
+
+.diary-paper .diary-paper-paragraph-break {
+  margin-top: 2em;
 }
 
 .diary-paper-note {
@@ -2230,6 +2258,25 @@ body.photo-lightbox-open {
   list-style: none;
 }
 
+.role-content-panel h2.role-file-list-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.role-file-list-title span:last-child {
+  flex: 0 0 auto;
+  font-size: 12px;
+}
+
+.role-file-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
 .role-file-list li {
   min-height: 38px;
   padding: 8px 0;
@@ -2241,10 +2288,34 @@ body.photo-lightbox-open {
 }
 
 .role-file-list a {
-  display: block;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
   color: #003f86;
   font-weight: 700;
   text-decoration: underline;
+}
+
+.role-file-status {
+  flex: 0 0 auto;
+  color: #a12b35;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.role-file-status.is-unlocked {
+  color: #168044;
+}
+
+.theme-dark .role-file-status {
+  color: #df7781;
+}
+
+.theme-dark .role-file-status.is-unlocked {
+  color: #70d28b;
 }
 
 .role-file-list a:visited {
@@ -2274,10 +2345,15 @@ body.photo-lightbox-open {
 .role-file-attachments a {
   display: flex;
   align-items: baseline;
+  justify-content: flex-start;
   gap: 7px;
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
+}
+
+.role-file-attachments .role-file-status {
+  margin-left: auto;
 }
 
 .role-file-attachments a::before {
@@ -2575,6 +2651,19 @@ body.photo-lightbox-open {
   line-height: 1.9;
 }
 
+.memo-note-photo {
+  position: relative;
+  margin: 0;
+}
+
+.memo-note-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(67, 43, 18, 0.5);
+  box-shadow: 0 12px 28px rgba(48, 29, 10, 0.3);
+}
+
 .role-diary-paper .truth-revealed {
   margin-top: 32px;
   text-align: center;
@@ -2643,6 +2732,16 @@ body.photo-lightbox-open {
   text-indent: 2em;
 }
 
+.memoir-section-title {
+  margin: 48px 0 20px;
+  padding-top: 34px;
+  border-top: 1px solid #d8cebe;
+  color: #6f6252;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+}
+
 .memoir-sheet a {
   color: #755521;
   font-weight: 600;
@@ -2685,9 +2784,62 @@ body.photo-lightbox-open {
   letter-spacing: 0.06em;
 }
 
+.memoir-ending-actions {
+  width: min(720px, 100%);
+  margin: 28px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(18px, 4vw, 42px);
+}
+
+.memoir-ending-actions a {
+  display: block;
+  flex: 1;
+  padding: 20px 32px;
+  border: 2px solid #755521;
+  background: #f7f1e6;
+  color: #5d451d;
+  font-size: clamp(18px, 2.4vw, 24px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 5px 18px rgba(65, 49, 24, 0.12);
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.memoir-ending-actions a:hover,
+.memoir-ending-actions a:focus-visible {
+  background: #755521;
+  color: #fffaf1;
+  outline: none;
+  transform: translateY(-2px);
+}
+
 @media (max-width: 640px) {
-  .memoir-page { padding: 24px 12px; }
+  .memoir-page { padding: 24px 12px 36px; }
   .memoir-sheet { padding: 42px 28px 50px; }
+  .memoir-ending-actions {
+    margin-top: 18px;
+    gap: 12px;
+  }
+  .memoir-ending-actions a {
+    padding: 18px 10px;
+    box-sizing: border-box;
+    font-size: 17px;
+  }
+}
+
+.baike-section.author-note-baike-copy > p {
+  font-size: 16px;
+  line-height: 2;
+  text-indent: 2em;
+}
+
+.baike-section.author-note-baike-copy a {
+  font-weight: 700;
 }
 
 .diary-red-fragment {
@@ -3397,6 +3549,10 @@ body.opening-active {
   transition: background 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
+.special-thanks-actions a[hidden] {
+  display: none;
+}
+
 .special-thanks-actions a:hover,
 .special-thanks-actions a:focus-visible {
   background: #000;
@@ -3555,6 +3711,19 @@ body.opening-active {
 .afterstory-ending-animation.is-safe { opacity: 1; }
 .afterstory-ending-animation.is-safe .afterstory-ending-producer { opacity: 1; transform: translateY(-42px); }
 .afterstory-ending-animation.is-safe .afterstory-ending-thanks { opacity: 1; transform: translateY(42px); }
+
+/* 第一结局沿用“日后谈”的署名 CG，只保留“本2兔出品”并缩短转场。 */
+.truth-revelation-cg {
+  animation-duration: 4.8s;
+}
+
+.truth-revelation-cg .afterstory-ending-producer {
+  animation: afterstoryEndingText 3.1s ease 0.75s both;
+}
+
+.truth-revelation-cg.is-safe .afterstory-ending-producer {
+  transform: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .afterstory-ending-animation,
@@ -4027,6 +4196,7 @@ body.opening-active {
   color: #f2dce0;
   font-family: "Courier New", monospace;
   overflow-wrap: anywhere;
+  white-space: pre-line;
 }
 
 @keyframes hash-pulse {
@@ -5024,7 +5194,6 @@ body.opening-active {
   .layout {
     grid-template-columns: 1fr;
     grid-template-areas:
-      "left"
       "content"
       "guestbook"
       "right";

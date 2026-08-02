@@ -24,7 +24,7 @@ const accounts = [
     id: "info",
     displayName: "信息委员",
     aliases: ["quietarchive"],
-    passwords: ["6D3F8A91C4E72B0F9A5D13E8B6C0472AD9F01C35E8B64A7F2D0C93B18E5A4F6D"],
+    passwords: ["6D3F8A91"],
     href: "pages/admin-info-dashboard.html"
   }
 ];

@@ -15,13 +15,15 @@ const dateInput = document.querySelector("#hashDateInput");
 const hashOutput = document.querySelector("#hashOutput");
 const digits = ["", "", "", ""];
 const diaryDatePassword = "20160304";
-const fixedPassword = "6D3F8A91C4E72B0F9A5D13E8B6C0472AD9F01C35E8B64A7F2D0C93B18E5A4F6D";
+const fixedPassword = "6D3F8A91";
 const lockProgramStorageKey = "hash-lock-program-disabled";
+const hashToolUnlockStorageKey = "hash-tool-unlocked";
 let failedAttempts = 0;
 let consoleLocked = false;
 let jumpscareTriggered = false;
 const isTouchDevice = window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
 let lockProgramDisabled = loadLockProgramState();
+let hashToolUnlocked = loadHashToolUnlockState();
 const reducedStimulation = (() => {
   try { return localStorage.getItem("zhetang6_reduced_stimulation_v1") === "true"; }
   catch { return false; }
@@ -43,26 +45,20 @@ function saveLockProgramState() {
   }
 }
 
-async function sha256(value) {
-  if (!crypto.subtle) {
-    let hash = 2166136261;
-
-    for (const char of value) {
-      hash ^= char.charCodeAt(0);
-      hash = Math.imul(hash, 16777619);
-    }
-
-    return Array.from({ length: 8 }, (_, index) => {
-      return ((hash >>> ((index % 4) * 8)) & 255).toString(16).padStart(2, "0");
-    }).join("").repeat(4);
+function loadHashToolUnlockState() {
+  try {
+    return window.localStorage.getItem(hashToolUnlockStorageKey) === "true";
+  } catch (error) {
+    return false;
   }
+}
 
-  const data = new TextEncoder().encode(value);
-  const digest = await crypto.subtle.digest("SHA-256", data);
-
-  return Array.from(new Uint8Array(digest))
-    .map((byte) => byte.toString(16).padStart(2, "0"))
-    .join("");
+function saveHashToolUnlockState() {
+  try {
+    window.localStorage.setItem(hashToolUnlockStorageKey, "true");
+  } catch (error) {
+    // 浏览器禁用本地存储时，本次页面内仍然保持解锁状态。
+  }
 }
 
 function clearPin() {
@@ -203,6 +199,8 @@ function validatePin() {
   const incorrectCount = countIncorrectPinDigits(attempt);
 
   if (incorrectCount === 0) {
+    hashToolUnlocked = true;
+    saveHashToolUnlockState();
     openHashTool();
     return;
   }
@@ -279,10 +277,10 @@ if (window.visualViewport) {
   window.visualViewport.addEventListener("scroll", syncJumpscareWithVisibleViewport);
 }
 
-dateForm.addEventListener("submit", async (event) => {
+dateForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const inputValue = dateInput.value.trim();
+  const inputValue = dateInput.value;
 
   if (!/^\d{8}$/.test(inputValue)) {
     hashOutput.textContent = "请输入八位数字";
@@ -290,16 +288,23 @@ dateForm.addEventListener("submit", async (event) => {
   }
 
   if (inputValue === diaryDatePassword) {
-    hashOutput.textContent = fixedPassword;
+    hashOutput.textContent = `用户名 qui**** 的密码为: ${fixedPassword}`;
     return;
   }
 
-  const hash = await sha256(inputValue);
-  hashOutput.textContent = hash.toUpperCase();
+  hashOutput.textContent = "这个日期并没有被记录在库，请重新尝试\n格式 年月日";
 });
 
 if (lockProgramDisabled) {
   recoverySuccess.hidden = false;
 }
 
-pinInputs[0].focus();
+if (hashToolUnlocked) {
+  unlockPanel.hidden = true;
+  loadingPanel.hidden = true;
+  lockoutPanel.hidden = true;
+  toolPanel.hidden = false;
+  dateInput.focus();
+} else {
+  pinInputs[0].focus();
+}

@@ -76,7 +76,7 @@ const searchRecords = [
     type: "娱乐新闻",
     href: "pages/44-zhetang-lottery-friends-news.html",
     keys: ["魏兆", "方砚"],
-    text: "继魏兆中得300万元后，折棠市第二位本地高额彩票中奖者方砚再次赢得300万元；两人均为梁致远的朋友。"
+    text: "继魏兆中得300万元后，折棠市第二位本地高额彩票中奖者方砚再次赢得300万元。"
   },
   {
     title: "截图",
@@ -124,7 +124,7 @@ const searchRecords = [
     title: "悬案：学校网站惊现幽灵少女",
     type: "娱乐新闻",
     href: "pages/29-ghost-girl-news.html",
-    keys: ["幽灵","幽灵女孩", "悬案"]
+    keys: ["幽灵","幽灵女孩", "悬案","幽灵少女"]
   },
  
   {
@@ -161,7 +161,7 @@ const searchRecords = [
   {
     title: "admin_override_tyrant.sys",
     type: "鏂囦欢绫诲瀷锛氭潈闄愭湭鐭?",
-    href: "pages/09-student-roster.html?view=dark",
+    href: "pages/09-student-roster.html",
     keys: ["冷血的暴君"],
     text: "鎷掔粷璁块棶銆傛帶鍒跺眰淇℃伅宸茶瑕嗙洊銆?"
   },

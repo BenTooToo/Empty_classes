@@ -3,7 +3,7 @@ const dashboardRoles = {
     title: "班长后台",
     theme: "dark",
     dashboard: "admin-monitor-dashboard.html",
-    files: ["monitor-diary", "monitor-chat", "absence-correction"]
+    files: ["monitor-diary", "monitor-chat", "absence-correction", "monitor-memo"]
   },
   art: {
     title: "美术委员后台",
@@ -41,6 +41,16 @@ const fileRecords = {
           <p class="diary-red-fragment diary-cipher-noise">林媛是谁<span class="cipher-scrap scrap-life">逝去的生命</span>林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁<span class="cipher-scrap scrap-tyrant">冷血的暴君</span>林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁</p>
           <span class="cipher-count-clue" aria-label="有几个"><span class="cipher-count-have">有</span><span class="cipher-count-how">几</span><span class="cipher-count-many">个</span></span>
         </div>
+      </article>
+    `
+  },
+  "monitor-memo": {
+    title: "便签",
+    html: `
+      <article class="role-diary-paper">
+        <figure class="memo-note-photo">
+          <img src="../pics/monitor-memo-note.png" alt="一张写着‘密匙在梁致远的卧室墙上’的手写便签">
+        </figure>
       </article>
     `
   },
@@ -290,7 +300,7 @@ const fileRecords = {
         <p>我感觉最近自己的记忆力和判断力越来越糟糕。希望这不是某个人许下的愿望吧……</p>
         <p>如果可以的话，我会请信息委员黑掉美术委员的账号。据说仪式的具体信息都在她的账号里。但是我现在真的好累。等明天如果感觉好一点，我就这么做吧。</p>
         <p class="role-file-signature">2016-07-20　肖青</p>
-        <p class="truth-revealed"><a href="34-author-note.html">恭喜你，查明了事情的真相，肖青。</a></p>
+        <p class="truth-revealed"><a href="33-truth-revelation.html">恭喜你，查明了事情的真相，肖青。</a></p>
       </article>
     `
   },

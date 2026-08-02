@@ -32,17 +32,25 @@
       </section>
 
       <section class="role-content-panel">
-        <h2>相关文件</h2>
+        <h2 class="role-file-list-title">
+          <span>相关文件</span>
+          <span>状态</span>
+        </h2>
         <ul class="role-file-list">
           <li class="role-file-parent">
             <a href="admin-file-view.html?role=monitor&amp;file=monitor-diary">班长日记</a>
             <ul class="role-file-attachments" aria-label="班长日记的附属文件">
-              <li><a href="admin-hash-cracker.html"><span class="role-file-attachment-name">哈希加密器</span></a></li>
+              <li><div class="role-file-row"><a href="admin-hash-cracker.html"><span class="role-file-attachment-name">哈希加密器</span></a><span class="role-file-status" data-lock-status="hash">已上锁</span></div></li>
             </ul>
           </li>
-          <li><a href="admin-file-view.html?role=monitor&amp;file=monitor-chat">信息委员聊天记录</a></li>
-          <li><a href="admin-file-view.html?role=monitor&amp;file=absence-correction">缺席名单修正</a></li>
-          <li><a href="admin-soul-return-game.html"><strong>奥摩耶他</strong>返魂录</a></li>
+          <li><div class="role-file-row"><a href="admin-file-view.html?role=monitor&amp;file=monitor-chat">信息委员聊天记录</a><span class="role-file-status is-unlocked">已解锁</span></div></li>
+          <li><div class="role-file-row"><a href="admin-file-view.html?role=monitor&amp;file=absence-correction">缺席名单修正</a><span class="role-file-status is-unlocked">已解锁</span></div></li>
+          <li class="role-file-parent">
+            <div class="role-file-row"><a href="admin-soul-return-game.html">奥摩耶他返魂录</a><span class="role-file-status" data-lock-status="soul-return">已上锁</span></div>
+            <ul class="role-file-attachments" aria-label="返魂录的附属文件">
+              <li><a href="admin-file-view.html?role=monitor&amp;file=monitor-memo"><span class="role-file-attachment-name">便签</span></a></li>
+            </ul>
+          </li>
         </ul>
       </section>
     </main>

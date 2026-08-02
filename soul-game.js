@@ -1,4 +1,12 @@
-if (sessionStorage.getItem('soulReturnUnlocked') !== 'true') {
+function isSoulReturnUnlocked() {
+  try {
+    return localStorage.getItem('soul-return-unlocked') === 'true';
+  } catch (error) {
+    return false;
+  }
+}
+
+if (!isSoulReturnUnlocked()) {
   window.location.replace('admin-monitor-dashboard.html');
 }
 
