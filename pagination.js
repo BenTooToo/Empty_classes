@@ -78,7 +78,7 @@
     "31-omoyeta-ritual-thread.html": 12,
     "admin.html": 13,
     "admin-monitor-dashboard.html": 14,
-    "admin-soul-return-game.html": 17,
+    "password_is_shxao.html": 17,
     "admin-hash-cracker.html": 18,
     "35-pancake-control.html": 19,
     "admin-art-dashboard.html": 20,

@@ -4,7 +4,13 @@ const loadingOverlay = document.createElement("div");
 const logoutOverlay = document.createElement("div");
 const unlockStorageKeys = {
   hash: "hash-tool-unlocked",
-  "soul-return": "soul-return-unlocked"
+  "soul-return": "soul-return-unlocked",
+  "sports-familiar-self": "sports-familiar-self-unlocked",
+  "art-soul-return-ritual": "art-soul-return-ritual-unlocked"
+};
+const storyLockRequirements = {
+  "sports-familiar-self": "需要首先阅读“病例”，才能解锁“熟悉的字迹”。",
+  "art-soul-return-ritual": "需要首先阅读“美术委员日记”，才能解锁“奥摩耶他返魂仪式详解”。"
 };
 
 function isPermanentlyUnlocked(storageKey) {
@@ -44,6 +50,14 @@ loadingOverlay.innerHTML = `
     <button type="submit">继续读取</button>
     <output id="roleFileSecretMessage" aria-live="polite"></output>
   </form>
+  <div class="role-file-interrupt-dialog role-story-lock-dialog" id="roleStoryLockDialog" role="dialog" aria-modal="true" aria-labelledby="roleStoryLockTitle" hidden>
+    <div class="role-file-interrupt-header">
+      <strong id="roleStoryLockTitle">访问受限</strong>
+      <button class="role-file-interrupt-close" id="roleStoryLockClose" type="button" aria-label="关闭访问受限提示">退出</button>
+    </div>
+    <p id="roleStoryLockMessage"></p>
+    <button id="roleStoryLockReturn" type="button">返回文件列表</button>
+  </div>
 `;
 
 logoutOverlay.className = "role-logout-loading-overlay";
@@ -66,23 +80,36 @@ const interruptDialog = document.querySelector("#roleFileInterruptDialog");
 const interruptClose = document.querySelector("#roleFileInterruptClose");
 const secretInput = document.querySelector("#roleFileSecret");
 const secretMessage = document.querySelector("#roleFileSecretMessage");
+const storyLockDialog = document.querySelector("#roleStoryLockDialog");
+const storyLockClose = document.querySelector("#roleStoryLockClose");
+const storyLockReturn = document.querySelector("#roleStoryLockReturn");
+const storyLockMessage = document.querySelector("#roleStoryLockMessage");
 const logoutLoadingBar = document.querySelector("#roleLogoutLoadingBar");
 let loadingStarted = false;
 let logoutStarted = false;
 
-interruptClose.addEventListener("click", () => {
+function closeFileOverlay() {
   interruptDialog.hidden = true;
+  storyLockDialog.hidden = true;
   loadingOverlay.hidden = true;
   loadingStarted = false;
   secretInput.value = "";
   secretMessage.textContent = "";
   loadingText.textContent = "正在读取文件...";
   loadingRing.style.setProperty("--file-progress", "0deg");
-});
+}
+
+interruptClose.addEventListener("click", closeFileOverlay);
+storyLockClose.addEventListener("click", closeFileOverlay);
+storyLockReturn.addEventListener("click", closeFileOverlay);
 
 fileLinks.forEach((link) => {
   link.addEventListener("click", (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+    const storyLockId = link.dataset.storyLock;
+    const storyStorageKey = unlockStorageKeys[storyLockId];
+    const storyFileLocked = Boolean(storyLockId && !isPermanentlyUnlocked(storyStorageKey));
+
+    if ((event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) && !storyFileLocked) {
       return;
     }
 
@@ -95,8 +122,17 @@ fileLinks.forEach((link) => {
     loadingStarted = true;
     loadingOverlay.hidden = false;
 
+    if (storyFileLocked) {
+      loadingRing.style.setProperty("--file-progress", "180deg");
+      loadingText.textContent = "文件读取权限不足";
+      storyLockMessage.textContent = storyLockRequirements[storyLockId];
+      storyLockDialog.hidden = false;
+      storyLockClose.focus();
+      return;
+    }
+
     const href = link.href;
-    const isSoulReturnLog = new URL(href).pathname.endsWith("/admin-soul-return-game.html");
+    const isSoulReturnLog = new URL(href).pathname.endsWith("/password_is_shxao.html");
     const soulReturnUnlocked = isPermanentlyUnlocked(unlockStorageKeys["soul-return"]);
     const duration = 1500;
     const startedAt = performance.now();

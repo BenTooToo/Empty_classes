@@ -358,4 +358,12 @@ if (!role || !record || !role.files.includes(fileId)) {
   kicker.textContent = `${role.title} / READ ONLY`;
   title.textContent = record.title;
   content.innerHTML = record.html;
+
+  if (roleId === "art" && fileId === "art-diary") {
+    try {
+      window.localStorage.setItem("art-soul-return-ritual-unlocked", "true");
+    } catch (error) {
+      // 无法访问本地存储时仍允许正常阅读文件。
+    }
+  }
 }

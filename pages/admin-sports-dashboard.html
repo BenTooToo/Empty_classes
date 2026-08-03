@@ -32,11 +32,14 @@
       </section>
 
       <section class="role-content-panel">
-        <h2>相关文件</h2>
+        <h2 class="role-file-list-title">
+          <span>相关文件</span>
+          <span>状态</span>
+        </h2>
         <ul class="role-file-list">
-          <li><a href="16-hospital-report.html">病例</a></li>
-          <li><a href="admin-file-view.html?role=sports&amp;file=sports-info-removal">信息修改记录</a></li>
-          <li><a href="admin-file-view.html?role=sports&amp;file=sports-familiar-self">熟悉的字迹</a></li>
+          <li><div class="role-file-row"><a href="admin-file-view.html?role=sports&amp;file=sports-familiar-self" data-story-lock="sports-familiar-self">熟悉的字迹</a><span class="role-file-status" data-lock-status="sports-familiar-self">已上锁</span></div></li>
+          <li><div class="role-file-row"><a href="16-hospital-report.html">病例</a><span class="role-file-status is-unlocked">已解锁</span></div></li>
+          <li><div class="role-file-row"><a href="admin-file-view.html?role=sports&amp;file=sports-info-removal">信息修改记录</a><span class="role-file-status is-unlocked">已解锁</span></div></li>
         </ul>
       </section>
     </main>

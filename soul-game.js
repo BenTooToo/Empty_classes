@@ -22,6 +22,7 @@ const touchControls = document.querySelector('#soulTouchControls');
 const touchInteract = document.querySelector('#soulTouchInteract');
 const enterLandscapeButton = document.querySelector('#soulEnterLandscape');
 const mirrorNote = document.querySelector('#soulMirrorNote');
+const floorNote = document.querySelector('#soulFloorNote');
 const jumpscare = document.querySelector('#soulJumpscare');
 const jumpscareWhiteout = document.querySelector('#soulJumpscareWhiteout');
 const reducedStimulation = (() => {
@@ -73,6 +74,7 @@ const portraits = [
 ];
 
 const correctPortraitSequence = 'SHXAO';
+const floorNotePosition = { x:7, y:12.15, width:1.35, height:.9 };
 let sequenceIndex = 0;
 let nearbyPortrait = null;
 let puzzleLocked = false;
@@ -193,6 +195,16 @@ function portraitAtWallX(worldX) {
   return portraits.find((portrait) => Math.abs(worldX - portrait.x) <= portrait.width / 2);
 }
 
+function floorNoteColor(worldX, worldY) {
+  const localX = (worldX - floorNotePosition.x) / floorNotePosition.width + .5;
+  const localY = (worldY - floorNotePosition.y) / floorNotePosition.height + .5;
+  if (localX < 0 || localX > 1 || localY < 0 || localY > 1) return null;
+  if (localX < .035 || localX > .965 || localY < .045 || localY > .955) return '#8d805d';
+  const inkLine = localY > .28 && localY < .76 && Math.floor(localY * 18) % 3 === 0;
+  if (inkLine && localX > .14 && localX < .86) return '#5a3d2d';
+  return (Math.floor(localX * 13) + Math.floor(localY * 11)) % 2 ? '#d8cca4' : '#cfc297';
+}
+
 /* 镜面、桌子和纸张在首帧前一次性画入缓存纹理。 */
 const mirrorTexture = document.createElement('canvas');
 mirrorTexture.width = 360; mirrorTexture.height = 300;
@@ -227,6 +239,13 @@ function drawSouthWallFeature(column, rayAngle, wallDepth) {
 }
 
 function renderRoom() {
+  const visible = portraits.map((portrait) => {
+    const dx = portrait.x - camera.x;
+    const dy = portrait.y - camera.y;
+    return { portrait, distance:Math.hypot(dx,dy), relative:normalizeAngle(Math.atan2(dy,dx)-camera.angle) };
+  }).sort((a,b) => b.distance-a.distance);
+  updateNearby(visible);
+
   const ceiling = context.createLinearGradient(0, 0, 0, HEIGHT / 2);
   ceiling.addColorStop(0, '#050505'); ceiling.addColorStop(1, '#18140f');
   context.fillStyle = ceiling; context.fillRect(0, 0, WIDTH, HEIGHT / 2);
@@ -240,7 +259,10 @@ function renderRoom() {
       const worldY = camera.y + Math.sin(rayAngle) * distance;
       const cell = mapCell(worldX, worldY);
       const checker = (Math.floor(worldX * 2) + Math.floor(worldY * 2)) % 2;
-      if (cell === '2') {
+      const noteColor = floorNoteColor(worldX, worldY);
+      if (noteColor) {
+        context.fillStyle = noteColor;
+      } else if (cell === '2') {
         const abyssGlow = Math.max(0, 20 - distance);
         context.fillStyle = `rgb(${7 + abyssGlow},1,2)`;
       } else if (cell === '0' && worldY > 10.8) {
@@ -302,7 +324,9 @@ function renderRoom() {
           context.save();
           context.filter = portrait.lit
             ? 'grayscale(.75) sepia(.2) contrast(1.3) brightness(1.22)'
-            : 'grayscale(1) sepia(.25) contrast(1.35) brightness(.62)';
+            : nearbyPortrait === portrait
+              ? 'grayscale(1) sepia(.25) contrast(1.35) brightness(.76)'
+              : 'grayscale(1) sepia(.25) contrast(1.35) brightness(.62)';
           context.drawImage(
             portraitTexture,
             sourceX, 0, 1, sourceHeight,
@@ -318,19 +342,19 @@ function renderRoom() {
     drawSouthWallFeature(column, rayAngle, corrected);
   }
 
-  const visible = portraits.map((portrait) => {
-    const dx = portrait.x - camera.x;
-    const dy = portrait.y - camera.y;
-    return { portrait, distance:Math.hypot(dx,dy), relative:normalizeAngle(Math.atan2(dy,dx)-camera.angle) };
-  }).sort((a,b) => b.distance-a.distance);
-
   context.fillStyle = 'rgba(93,17,13,.08)';
   for (let i=0;i<90;i+=1) context.fillRect((i*47)%WIDTH,(i*83)%HEIGHT,1,1);
   updatePuzzleOverlays();
-  updateNearby(visible);
 }
 
 function updatePuzzleOverlays() {
+  const floorNoteDx = floorNotePosition.x - camera.x;
+  const floorNoteDy = floorNotePosition.y - camera.y;
+  const floorNoteDistance = Math.hypot(floorNoteDx, floorNoteDy);
+  const floorNoteAngle = normalizeAngle(Math.atan2(floorNoteDy, floorNoteDx) - camera.angle);
+  const floorNoteIsVisible = !jumpscareActive && floorNoteDistance < 2.75 && Math.abs(floorNoteAngle) < .48;
+  floorNote.hidden = !floorNoteIsVisible;
+
   if (!solvedAt) {
     mirrorNote.hidden = true;
     mirrorVisibleSince = 0;
@@ -338,6 +362,7 @@ function updatePuzzleOverlays() {
   }
   if (jumpscareActive) {
     mirrorNote.hidden = true;
+    floorNote.hidden = true;
     return;
   }
   const facingMirror = Math.abs(normalizeAngle(camera.angle - Math.PI / 2)) < .48;
@@ -361,6 +386,7 @@ function startMirrorJumpscare() {
   jumpscareActive = true;
   keys.clear();
   mirrorNote.hidden = true;
+  floorNote.hidden = true;
   nearbyRecord.hidden = true;
   jumpscare.hidden = false;
 
