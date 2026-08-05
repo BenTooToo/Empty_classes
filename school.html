@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-i18n-bundles="yearbook-common,school,search">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>折棠6中同窗录</title>
+  <title data-i18n="school.pageTitle">折棠6中同窗录</title>
   <link rel="stylesheet" href="styles.css?v=20260801-clues5">
 </head>
 <body class="zhetang-home">
@@ -11,109 +11,109 @@
     <header class="site-header">
       <div class="header-main">
         <div>
-          <h1><a class="site-home-link" href="school.html">折棠6中同窗录</a></h1>
+          <h1><a class="site-home-link" href="school.html" data-i18n="yearbook.siteTitle">折棠6中同窗录</a></h1>
           <img class="title-flower-grass" src="zhetang-six-flower-grass.webp" alt="">
         </div>
 
         <form class="site-search" id="siteSearch" autocomplete="off">
-          <label for="searchInput">资料检索</label>
+          <label for="searchInput" data-i18n="school.search.label">资料检索</label>
           <div class="search-row">
-            <input id="searchInput" name="q" type="search" placeholder="输入姓名、相册、留言或记录" data-history-key="site-search">
-            <button type="submit">搜索</button>
+            <input id="searchInput" name="q" type="search" placeholder="输入姓名、相册、留言或记录" data-i18n-placeholder="school.search.placeholder" data-history-key="site-search">
+            <button type="submit" data-i18n="school.search.button">搜索</button>
           </div>
         </form>
       </div>
 
       <div class="old-nav site-status-bar">
-        <span>最后整理：2020-11-03 02:17 · 当前为只读镜像</span>
-        <a href="admin.html">管理员入口</a>
+        <span data-i18n="school.status">最后整理：2020-11-03 02:17 · 当前为只读镜像</span>
+        <a href="admin.html" data-i18n="school.adminEntry">管理员入口</a>
       </div>
 
-      <div class="ticker" aria-label="滚动公告">
-        <marquee scrollamount="3">这是由班里的同学自发维护的网站，用来保存我们之间珍贵的回忆！如果发现姓名有误，或者学生信息有误，请联系网站管理员。记住，我们永远是幸福的一家人！</marquee>
+      <div class="ticker" aria-label="滚动公告" data-i18n-aria-label="school.ticker.label">
+        <marquee scrollamount="3" data-i18n="school.ticker.text">这是由班里的同学自发维护的网站，用来保存我们之间珍贵的回忆！如果发现姓名有误，或者学生信息有误，请联系网站管理员。记住，我们永远是幸福的一家人！</marquee>
       </div>
     </header>
 
     <main class="layout">
       <section class="content-column">
         <section class="notice panel" id="notice">
-          <h2>本站公告</h2>
+          <h2 data-i18n="school.notice.heading">本站公告</h2>
           <p class="stamp">[2020-11-03] </p>
-          <p>因免费空间即将到期，本站将停止继续维护。资料整理完成后，部分页面会转为静态存档。</p>
-          <p>如有同学希望补充合照、改名记录、或转学记录，请在关闭前通过站内搜索找到对应页面，再按页面备注提交。</p>
+          <p data-i18n="school.notice.body1">因免费空间即将到期，本站将停止继续维护。资料整理完成后，部分页面会转为静态存档。</p>
+          <p data-i18n="school.notice.body2">如有同学希望补充合照、改名记录、或转学记录，请在关闭前通过站内搜索找到对应页面，再按页面备注提交。</p>
           <p class="new-player-objective">
-            请各位同学多多利用搜索框来搜索已经归档的信息。<strong>如果想要查看往期重要的公告，请在本站的搜索框里搜索“<span>公告</span>”。</strong>
+            <span data-i18n="school.notice.objectiveBefore">请各位同学多多利用搜索框来搜索已经归档的信息。</span><strong><span data-i18n="school.notice.objectiveStrongBefore">如果想要查看往期重要的公告，请在本站的搜索框里搜索“</span><span data-i18n="school.notice.objectiveKeyword">公告</span><span data-i18n="school.notice.objectiveStrongAfter">”。</span></strong>
           </p>
         </section>
 
         <section class="panel" id="album">
           <div class="section-title-row">
-            <h2>照片墙</h2>
+            <h2 data-i18n="school.album.heading">照片墙</h2>
           </div>
           <div class="photo-grid">
             <article class="photo-slot">
-              <div class="photo-frame missing-photo">预览图缺失</div>
-              <h3>2014 秋季运动会</h3>
-              <p>预览图缺失</p>
+              <div class="photo-frame missing-photo" data-i18n="school.album.missing">预览图缺失</div>
+              <h3 data-i18n="school.album.sportsTitle">2014 秋季运动会</h3>
+              <p data-i18n="school.album.missing">预览图缺失</p>
             </article>
             <article class="photo-slot">
               <div class="photo-frame">
-                <img class="photo-preview-trigger" src="dimpome.webp" alt="毕业前的教室合照" tabindex="0" role="button" aria-label="放大查看：毕业前的教室合照">
+                <img class="photo-preview-trigger" src="dimpome.webp" alt="毕业前的教室合照" data-i18n-alt="school.album.classroomAlt" tabindex="0" role="button" aria-label="放大查看：毕业前的教室合照" data-i18n-aria-label="school.album.classroomAria">
               </div>
-              <h3>毕业前的教室</h3>
-              <p>最后一次班会后</p>
+              <h3 data-i18n="school.album.classroomTitle">毕业前的教室</h3>
+              <p data-i18n="school.album.classroomCaption">最后一次班会后</p>
             </article>
             <article class="photo-slot">
               <div class="photo-frame">
-                <img class="photo-preview-trigger" src="credit.webp" alt="窗边看到的熟悉街景" tabindex="0" role="button" aria-label="放大查看：窗边看到的熟悉街景">
+                <img class="photo-preview-trigger" src="credit.webp" alt="窗边看到的熟悉街景" data-i18n-alt="school.album.streetAlt" tabindex="0" role="button" aria-label="放大查看：窗边看到的熟悉街景" data-i18n-aria-label="school.album.streetAria">
               </div>
-              <h3>熟悉的街景</h3>
-              <p>维护员于 2024 年重新编号。</p>
+              <h3 data-i18n="school.album.streetTitle">熟悉的街景</h3>
+              <p data-i18n="school.album.streetCaption">维护员于 2024 年重新编号。</p>
             </article>
           </div>
         </section>
       </section>
 
       <section class="guestbook-strip">
-        <form class="guestbook-compose panel compact" id="guestbookCompose" aria-label="发表留言" autocomplete="off">
-          <h2>发表留言</h2>
+        <form class="guestbook-compose panel compact" id="guestbookCompose" aria-label="发表留言" data-i18n-aria-label="school.guestbook.formLabel" autocomplete="off">
+          <h2 data-i18n="school.guestbook.composeHeading">发表留言</h2>
           <div class="guestbook-compose-body">
-            <label for="guestbookName">昵称</label>
-            <input id="guestbookName" name="guestbookName" type="text" value="匿名" maxlength="20" autocomplete="off">
-            <label for="guestbookMessage">留言</label>
+            <label for="guestbookName" data-i18n="school.guestbook.nickname">昵称</label>
+            <input id="guestbookName" name="guestbookName" type="text" value="匿名" data-i18n-value="school.guestbook.anonymous" maxlength="20" autocomplete="off">
+            <label for="guestbookMessage" data-i18n="school.guestbook.message">留言</label>
             <textarea id="guestbookMessage" name="guestbookMessage" rows="5" maxlength="500" autocomplete="off"></textarea>
-            <button type="button" id="guestbookSubmit">发表</button>
+            <button type="button" id="guestbookSubmit" data-i18n="school.guestbook.publish">发表</button>
           </div>
         </form>
 
         <section class="panel" id="guestbook">
-          <h2>留言簿摘录</h2>
+          <h2 data-i18n="school.guestbook.extractHeading">留言簿摘录</h2>
           <div class="message-list">
             <article class="message">
               <div class="message-head">
-                <strong class="message-author">老周</strong>
+                <strong class="message-author" data-i18n="school.guestbook.authorLaoZhou">老周</strong>
                 <span class="message-id">guest1101</span>
                 <time>2020-05-29 18:42</time>
               </div>
-              <p>四年真快啊，之前的教室照片还有人有原图吗？我这边只有压缩版。</p>
+              <p data-i18n="school.guestbook.message1">四年真快啊，之前的教室照片还有人有原图吗？我这边只有压缩版。</p>
             </article>
             <article class="message">
               <div class="message-head">
                 
-                <strong class="message-author">电脑之神</strong>
+                <strong class="message-author" data-i18n="school.guestbook.authorComputerGod">电脑之神</strong>
                 <span class="message-id">quietarchive</span>
-                <span class="message-role">[管理员]</span>
+                <span class="message-role" data-i18n="school.guestbook.adminRole">[管理员]</span>
                 <time>2020-06-03 09:11</time>
               </div>
-              <p>旧留言正在从备份里恢复，重复、乱码和空白楼层会统一清理。</p>
+              <p data-i18n="school.guestbook.message2">旧留言正在从备份里恢复，重复、乱码和空白楼层会统一清理。</p>
             </article>
             <article class="message muted">
               <div class="message-head">
-                <strong class="message-author">匿名</strong>
+                <strong class="message-author" data-i18n="school.guestbook.anonymous">匿名</strong>
                 <span class="message-id">guest0608</span>
                 <time>2020-06-08 00:17</time>
               </div>
-              <p>bug太多了啊，在不修就来不及了</p>
+              <p data-i18n="school.guestbook.message3">bug太多了啊，在不修就来不及了</p>
             </article>
           </div>
         </section>
@@ -121,46 +121,46 @@
 
       <aside class="right-column">
         <section class="panel compact">
-          <h2>维护说明</h2>
-          <p>本站资料来自毕业册、旧网盘、班级邮箱和同学投稿。早期页面可能存在错别字、缺页或重复记录。</p>
+          <h2 data-i18n="school.maintenance.heading">维护说明</h2>
+          <p data-i18n="school.maintenance.text">本站资料来自毕业册、旧网盘、班级邮箱和同学投稿。早期页面可能存在错别字、缺页或重复记录。</p>
         </section>
         <section class="panel compact">
-          <h2>检索提示</h2>
-          <p>为了方便网站的搜索、保存和备份，本站支持按住鼠标左键并拖动鼠标来快速选中文本。选中后，按 <b>Ctrl+C</b> 复制，再按 <b>Ctrl+V</b> 粘贴。</p>
+          <h2 data-i18n="school.searchTips.heading">检索提示</h2>
+          <p><span data-i18n="school.searchTips.beforeCopy">为了方便网站的搜索、保存和备份，本站支持按住鼠标左键并拖动鼠标来快速选中文本。选中后，按 </span><b>Ctrl+C</b><span data-i18n="school.searchTips.between"> 复制，再按 </span><b>Ctrl+V</b><span data-i18n="school.searchTips.afterPaste"> 粘贴。</span></p>
         </section>
       </aside>
     </main>
 
     <footer class="site-footer">
-      <p>折棠6中同窗录 · 非公开纪念站 · 页面编码 UTF-8</p>
-      <p class="footer-meta">建议使用 1024×768 分辨率浏览。部分早期资料仍在整理。<span class="page-index-note">1/33</span></p>
+      <p data-i18n="yearbook.footer.primary">折棠6中同窗录 · 非公开纪念站 · 页面编码 UTF-8</p>
+      <p class="footer-meta"><span data-i18n="yearbook.footer.meta">建议使用 1024×768 分辨率浏览。部分早期资料仍在整理。</span><span class="page-index-note">1/33</span></p>
     </footer>
   </div>
 
-  <div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="照片预览" aria-hidden="true" tabindex="-1">
+  <div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="照片预览" data-i18n-aria-label="school.lightbox.label" aria-hidden="true" tabindex="-1">
     <img id="photoLightboxImage" src="" alt="">
   </div>
 
   <div class="search-modal" id="searchModal" aria-hidden="true">
     <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-titlebar">
-        <h2 id="modalTitle">站内检索结果</h2>
-        <button type="button" id="closeSearchModal" aria-label="关闭检索结果">×</button>
+        <h2 id="modalTitle" data-i18n="school.searchModal.title">站内检索结果</h2>
+        <button type="button" id="closeSearchModal" aria-label="关闭检索结果" data-i18n-aria-label="school.searchModal.close">×</button>
       </div>
       <div class="modal-body" id="searchResults" aria-live="polite">
-        <p class="empty-result">请输入关键词。支持姓名、相册名、旧记录编号。</p>
+        <p class="empty-result" data-i18n="school.searchModal.initial">请输入关键词。支持姓名、相册名、旧记录编号。</p>
       </div>
     </div>
   </div>
 
   <div class="guestbook-toast" id="guestbookToast" role="status" aria-live="polite">
-    <div class="guestbook-toast-title">系统提示</div>
+    <div class="guestbook-toast-title" data-i18n="school.toast.title">系统提示</div>
     <p></p>
   </div>
 
-  <script src="search.js?v=20260801-clues6"></script>
+  <script src="i18n.js"></script>
+  <script src="search.js?v=20260806-i18n1"></script>
   <script src="input-history.js"></script>
-  <script src="pagination.js"></script>
-  <script src="pagination.js"></script>
+  <script src="pagination.js?v=20260806-i18n1"></script>
 </body>
 </html>

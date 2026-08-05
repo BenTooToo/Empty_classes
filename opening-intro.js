@@ -6,6 +6,8 @@
 
   if (!intro || !storyText || !options || !hint) return;
 
+  const t = (key, fallback) => window.gameI18n?.t(key, fallback) ?? fallback;
+
   let typingTimer = 0;
   let typing = false;
   let currentLine = [];
@@ -124,16 +126,22 @@
   }
 
   function askAccessibleVersion() {
-    showChoices("你希望使用哪个版本？", [
+    showChoices(t("opening.accessibility.question", "你希望使用哪个版本？"), [
       {
-        label: "好的，我需要去除刺激元素的版本",
+        label: t("opening.accessibility.reducedChoice", "好的，我需要去除刺激元素的版本"),
         action: () => {
           setReducedStimulation(true);
-          playSequence(["已启用光敏友好版本：强光闪烁、全屏变色和跳杀将被移除或替换。"], askFirstTime);
+          playSequence([t(
+            "opening.accessibility.reducedEnabled",
+            "已启用光敏友好版本：强光闪烁、全屏变色和跳杀将被移除或替换。"
+          )], askFirstTime);
         }
       },
       {
-        label: ["不用去除，我有", { text: "大心脏", strong: true }],
+        label: [
+          t("opening.accessibility.standardChoiceBefore", "不用去除，我有"),
+          { text: t("opening.accessibility.standardChoiceStrong", "大心脏"), strong: true }
+        ],
         action: () => {
           setReducedStimulation(false);
           askFirstTime();
@@ -143,70 +151,73 @@
   }
 
   function askFirstTime() {
-    showChoices("你是否是第一次游玩这个游戏？", [
-      { label: "是的", action: startIntroduction },
-      { label: "不是", action: confirmIntroductionSkip }
+    showChoices(t("opening.firstTime.question", "你是否是第一次游玩这个游戏？"), [
+      { label: t("opening.common.yes", "是的"), action: startIntroduction },
+      { label: t("opening.firstTime.no", "不是"), action: confirmIntroductionSkip }
     ]);
   }
 
   function confirmIntroductionSkip() {
     showChoices([
-      "你确定？不要撒谎，你会错过很多",
-      { text: "重要的信息", strong: true },
-      "。"
+      t("opening.skip.promptBefore", "你确定？不要撒谎，你会错过很多"),
+      { text: t("opening.skip.promptStrong", "重要的信息"), strong: true },
+      t("opening.skip.promptAfter", "。")
     ], [
       {
-        label: ["不好意思，我是卑鄙的骗子，请你给我讲述", { text: "重要信息", strong: true }],
+        label: [
+          t("opening.skip.returnBefore", "不好意思，我是卑鄙的骗子，请你给我讲述"),
+          { text: t("opening.skip.returnStrong", "重要信息"), strong: true }
+        ],
         action: startIntroduction
       },
-      { label: "我已经看过介绍了", action: enterForum }
+      { label: t("opening.skip.confirm", "我已经看过介绍了"), action: enterForum }
     ]);
   }
 
   function startIntroduction() {
     playSequence([
-      "你是肖云，你是一名历史系的大学生。",
-      "请和我一起说出来。"
+      t("opening.story.identityIntro", "你是肖云，你是一名历史系的大学生。"),
+      t("opening.story.repeatAfterMe", "请和我一起说出来。")
     ], askIdentity);
   }
 
   function askIdentity() {
-    showChoices("请和我一起说出来。", [
-      { label: "说什么？", action: explainIdentity },
-      { label: "我是肖云", action: confirmIdentity }
+    showChoices(t("opening.story.repeatAfterMe", "请和我一起说出来。"), [
+      { label: t("opening.identity.what", "说什么？"), action: explainIdentity },
+      { label: t("opening.identity.iAm", "我是肖云"), action: confirmIdentity }
     ]);
   }
 
   function explainIdentity() {
-    playSequence(["跟我一起说，我是肖云。"], () => {
-      showChoices("现在，和我一起说。", [
-        { label: "我是肖云", action: confirmIdentity }
+    playSequence([t("opening.identity.instruction", "跟我一起说，我是肖云。")], () => {
+      showChoices(t("opening.identity.nowRepeat", "现在，和我一起说。"), [
+        { label: t("opening.identity.iAm", "我是肖云"), action: confirmIdentity }
       ]);
     });
   }
 
   function confirmIdentity() {
     playSequence([
-      "没错，你是肖云。",
-      "你很喜欢在网上冲浪，你喜欢探索未知的东西。",
-      "就在今天，你找到了一个新的帖子。"
+      t("opening.identity.confirmed", "没错，你是肖云。"),
+      t("opening.story.internet", "你很喜欢在网上冲浪，你喜欢探索未知的东西。"),
+      t("opening.story.foundPost", "就在今天，你找到了一个新的帖子。")
     ], askAboutFirstPost);
   }
 
   function askAboutFirstPost() {
-    showChoices("一个从未见过的帖子出现在屏幕上。", [
-      { label: "我不感兴趣", action: rejectFirstPost },
-      { label: "是什么帖子？", action: revealPost }
+    showChoices(t("opening.firstPost.prompt", "一个从未见过的帖子出现在屏幕上。"), [
+      { label: t("opening.firstPost.notInterested", "我不感兴趣"), action: rejectFirstPost },
+      { label: t("opening.firstPost.whatPost", "是什么帖子？"), action: revealPost }
     ]);
   }
 
   function rejectFirstPost() {
     playSequence([
-      "好吧。",
-      "肖云离开了电脑。"
-    ], () => playDayTransition("第二天", () => {
+      t("opening.firstPost.fine", "好吧。"),
+      t("opening.firstPost.leftComputer", "肖云离开了电脑。")
+    ], () => playDayTransition(t("opening.day.second", "第二天"), () => {
       playSequence([
-        "就在今天，你找到了一个新的帖子，和之前那个不一样，你很感兴趣。"
+        t("opening.secondPost.found", "就在今天，你找到了一个新的帖子，和之前那个不一样，你很感兴趣。")
       ], askAboutSecondPost);
     }));
   }
@@ -237,9 +248,9 @@
   }
 
   function askAboutSecondPost() {
-    showChoices("那个帖子正等着你点开。", [
-      { label: "什么帖子？", action: revealPost },
-      { label: "我有拖延症，不想看", action: rejectSecondPost }
+    showChoices(t("opening.secondPost.waiting", "那个帖子正等着你点开。"), [
+      { label: t("opening.secondPost.what", "什么帖子？"), action: revealPost },
+      { label: t("opening.secondPost.procrastinate", "我有拖延症，不想看"), action: rejectSecondPost }
     ]);
   }
 
@@ -249,22 +260,22 @@
     } catch {
       // 本地存储不可用时不影响开场流程。
     }
-    playDayTransition("第三天", () => {
+    playDayTransition(t("opening.day.third", "第三天"), () => {
       playSequence([
-        "肖云是个反社会精神病。",
-        "他总是在拒绝现实的邀请，寻找自以为是的孤傲。",
-        "一天，他像往常一样在街上散步。",
-        "一辆卡车朝他冲了过来。"
+        t("opening.rebellious.antisocial", "肖云是个反社会精神病。"),
+        t("opening.rebellious.rejection", "他总是在拒绝现实的邀请，寻找自以为是的孤傲。"),
+        t("opening.rebellious.walk", "一天，他像往常一样在街上散步。"),
+        t("opening.rebellious.truck", "一辆卡车朝他冲了过来。")
       ], askTruckReaction);
     });
   }
 
   function askTruckReaction() {
     truckChoiceLocked = false;
-    const truckButtons = showChoices("卡车已经近在眼前。", [
-      { label: "什么？", action: chooseTruckDeath },
-      { label: "卧槽", action: chooseTruckDeath },
-      { label: "[躲开]", action: dodgeTruck }
+    const truckButtons = showChoices(t("opening.truck.prompt", "卡车已经近在眼前。"), [
+      { label: t("opening.truck.what", "什么？"), action: chooseTruckDeath },
+      { label: t("opening.truck.expletive", "卧槽"), action: chooseTruckDeath },
+      { label: t("opening.truck.dodge", "[躲开]"), action: dodgeTruck }
     ]);
     options.classList.add("opening-urgent-options");
 
@@ -294,11 +305,14 @@
     } catch {
       // 本地存储不可用时不影响开场流程。
     }
-    playLockedMessage("你凭借自己惊人的反应力，脱开了大货车", () => {
+    playLockedMessage(t(
+      "opening.truck.dodged",
+      "你凭借自己惊人的反应力，脱开了大货车"
+    ), () => {
       playSequence([
-        "你感觉到冥冥之中有一股力量在帮助你。",
-        "你看到大卡车进行了一个180度的漂移。",
-        "卡车的驾驶座上有一个熟悉的身影。"
+        t("opening.truck.force", "你感觉到冥冥之中有一股力量在帮助你。"),
+        t("opening.truck.drift", "你看到大卡车进行了一个180度的漂移。"),
+        t("opening.truck.driver", "卡车的驾驶座上有一个熟悉的身影。")
       ], askEscape);
     });
   }
@@ -324,18 +338,18 @@
   }
 
   function askEscape() {
-    showChoices("你本能地想要逃离这里。", [
-      { label: "逃跑", action: failToEscape },
-      { label: "逃跑", action: failToEscape },
-      { label: "逃跑", action: failToEscape }
+    showChoices(t("opening.escape.prompt", "你本能地想要逃离这里。"), [
+      { label: t("opening.escape.run", "逃跑"), action: failToEscape },
+      { label: t("opening.escape.run", "逃跑"), action: failToEscape },
+      { label: t("opening.escape.run", "逃跑"), action: failToEscape }
     ]);
   }
 
   function failToEscape() {
     playSequence([
-      "你想要逃跑，但是你的腿脚已经麻木地定在原地。",
-      "你尿裤子了。",
-      "这就是你的宿命。"
+      t("opening.escape.frozen", "你想要逃跑，但是你的腿脚已经麻木地定在原地。"),
+      t("opening.escape.accident", "你尿裤子了。"),
+      t("opening.escape.fate", "这就是你的宿命。")
     ], () => triggerDeath(true, 500));
   }
 
@@ -359,29 +373,35 @@
 
   function revealPost() {
     playSequence([
-      "这个帖子是关于一个校友网站的诡异传说，你对此很感兴趣，无法自拔。",
+      t("opening.post.legend", "这个帖子是关于一个校友网站的诡异传说，你对此很感兴趣，无法自拔。"),
       [
-        "并且，通过",
-        { text: "校友网站内置的搜索引擎", strong: true },
-        "，你可以",
-        { text: "搜索", strong: true },
-        "到正常搜索不到的内容。"
+        t("opening.post.searchBefore", "并且，通过"),
+        { text: t("opening.post.searchEngine", "校友网站内置的搜索引擎"), strong: true },
+        t("opening.post.searchMiddle", "，你可以"),
+        { text: t("opening.post.searchVerb", "搜索"), strong: true },
+        t("opening.post.searchAfter", "到正常搜索不到的内容。")
       ],
-      "所以你拿出了一支笔和一张纸，又或者是一个你可以记录线索的设备。",
-      "记住，记录下有用的信息，收藏重要的网页，你之后会感谢我的。"
+      t("opening.post.notes", "所以你拿出了一支笔和一张纸，又或者是一个你可以记录线索的设备。"),
+      t("opening.post.reminder", "记住，记录下有用的信息，收藏重要的网页，你之后会感谢我的。")
     ], playForumPrelude);
   }
 
   function playForumPrelude() {
     playUnskippableFadeSequence([
-      "游戏在某个阶段会需要耳机，请提前准备好",
+      t("opening.prelude.headphones", "游戏在某个阶段会需要耳机，请提前准备好"),
       reducedStimulation
-        ? "光敏友好版本已启用：强光闪烁、全屏变色和跳杀已移除"
-        : "游戏有一定的强光闪烁，光敏性癫痫或心脏病患者请勿游玩",
-      "本2兔出品",
-      "你是肖云",
-      "你想要找到故事的真相",
-      "伴随着这个想法，你进入了论坛"
+        ? t(
+          "opening.prelude.reducedWarning",
+          "光敏友好版本已启用：强光闪烁、全屏变色和跳杀已移除"
+        )
+        : t(
+          "opening.prelude.standardWarning",
+          "游戏有一定的强光闪烁，光敏性癫痫或心脏病患者请勿游玩"
+        ),
+      t("opening.prelude.credit", "本2兔出品"),
+      t("opening.prelude.identity", "你是肖云"),
+      t("opening.prelude.goal", "你想要找到故事的真相"),
+      t("opening.prelude.enter", "伴随着这个想法，你进入了论坛")
     ], enterForum);
   }
 
@@ -429,7 +449,10 @@
       document.body.classList.remove("opening-active");
       intro.hidden = true;
       intro.setAttribute("aria-hidden", "true");
-      document.title = "黑箱同城 - 盘点那些bug特别多的网站";
+      document.title = t(
+        "opening.forum.documentTitle",
+        "黑箱同城 - 盘点那些bug特别多的网站"
+      );
       window.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
@@ -439,7 +462,10 @@
       document.body.classList.remove("opening-active");
       intro.hidden = true;
       intro.setAttribute("aria-hidden", "true");
-      document.title = "黑箱同城 - 盘点那些bug特别多的网站";
+      document.title = t(
+        "opening.forum.documentTitle",
+        "黑箱同城 - 盘点那些bug特别多的网站"
+      );
       window.scrollTo({ top: 0, behavior: "instant" });
     }, 1700);
   }
@@ -466,17 +492,85 @@
     advanceStory(event);
   });
 
-  showChoices("你是否有光敏性癫痫，或者心脏病？", [
-    {
-      label: "是的",
-      action: () => playSequence(["本游戏不建议光敏性癫痫或心脏病患者游玩。"], askAccessibleVersion)
-    },
-    {
-      label: "没有",
-      action: () => {
-        setReducedStimulation(false);
-        playSequence(["很好。"], askFirstTime);
+  const askHealthQuestion = () => showChoices(t(
+    "opening.health.question",
+    "你是否有光敏性癫痫，或者心脏病？"
+  ), [
+      {
+        label: t("opening.common.yes", "是的"),
+        action: () => playSequence([t(
+          "opening.health.warning",
+          "本游戏不建议光敏性癫痫或心脏病患者游玩。"
+        )], askAccessibleVersion)
+      },
+      {
+        label: t("opening.common.no", "没有"),
+        action: () => {
+          setReducedStimulation(false);
+          playSequence([t("opening.health.good", "很好。")], askFirstTime);
+        }
       }
+    ]);
+
+  function selectOpeningLanguage(locale) {
+    const currentUrl = new URL(window.location.href);
+    currentUrl.searchParams.set("lang", locale);
+    window.location.replace(currentUrl.href);
+  }
+
+  function askOtherLanguage() {
+    const currentLocale = window.gameI18n?.locale === "fr" ? "fr" : "zh-CN";
+    const languageChoices = [];
+
+    if (currentLocale !== "zh-CN") {
+      languageChoices.push({
+        label: t("opening.language.chinese", "中文"),
+        action: () => selectOpeningLanguage("zh-CN")
+      });
     }
-  ]);
+    if (currentLocale !== "fr") {
+      languageChoices.push({
+        label: "Français",
+        action: () => selectOpeningLanguage("fr")
+      });
+    }
+
+    showChoices(t(
+      "opening.language.chooseOther",
+      "请选择其他语言（Other language）"
+    ), languageChoices);
+  }
+
+  function startOpening() {
+    const currentLocale = window.gameI18n?.locale === "fr" ? "fr" : "zh-CN";
+    const question = currentLocale === "fr"
+      ? t(
+        "opening.language.confirmFrench",
+        "你当前的语言是法语，是否确认？"
+      )
+      : t(
+        "opening.language.confirmChinese",
+        "你当前的语言是中文，是否确认？"
+      );
+
+    showChoices(question, [
+      {
+        label: t("opening.language.confirm", "确认"),
+        action: askHealthQuestion
+      },
+      {
+        label: t(
+          "opening.language.other",
+          "选择其他语言（Other language）"
+        ),
+        action: askOtherLanguage
+      }
+    ]);
+  }
+
+  if (window.gameI18n?.ready) {
+    window.gameI18n.ready.then(startOpening);
+  } else {
+    startOpening();
+  }
 })();

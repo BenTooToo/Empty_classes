@@ -128,10 +128,6 @@
   const label = extraNumber
     ? `ex${extraNumber}/${totalExtraPages}`
     : `${pageNumber}/${totalMainPages}`;
-  const accessibleLabel = extraNumber
-    ? `Extra 第 ${extraNumber} 页，共 ${totalExtraPages} 页`
-    : `游戏主线第 ${pageNumber} 页，共 ${totalMainPages} 页`;
-
   let pageNote = document.querySelector(".page-index-note");
   if (!pageNote) {
     pageNote = document.createElement("span");
@@ -139,6 +135,22 @@
     document.body.appendChild(pageNote);
   }
 
-  pageNote.setAttribute("aria-label", accessibleLabel);
-  pageNote.textContent = label;
+  function updatePageNote() {
+    const isFrench = window.gameI18n?.locale === "fr";
+    const template = extraNumber
+      ? (isFrench
+        ? window.gameI18n?.t("pagination.extraLabel", "Extra : page {current} sur {total}")
+        : "Extra 第 {current} 页，共 {total} 页")
+      : (isFrench
+        ? window.gameI18n?.t("pagination.mainLabel", "Histoire principale : page {current} sur {total}")
+        : "游戏主线第 {current} 页，共 {total} 页");
+    const accessibleLabel = template
+      .replace("{current}", String(extraNumber || pageNumber))
+      .replace("{total}", String(extraNumber ? totalExtraPages : totalMainPages));
+    pageNote.setAttribute("aria-label", accessibleLabel);
+    pageNote.textContent = label;
+  }
+
+  updatePageNote();
+  window.gameI18n?.ready.then(updatePageNote);
 })();

@@ -172,9 +172,128 @@ const input = document.querySelector("#searchInput");
 const resultBox = document.querySelector("#searchResults");
 const modal = document.querySelector("#searchModal");
 const closeButton = document.querySelector("#closeSearchModal");
+const searchI18nReady = window.gameI18n?.ready || Promise.resolve();
+const usesForeignSearch = window.gameI18n?.locale === "fr";
+
+const searchText = (key, fallback) => window.gameI18n?.t(key, fallback) ?? fallback;
+
+function getActiveSearchRecords() {
+  if (!usesForeignSearch) return searchRecords;
+  const overrides = window.gameI18n?.get("search.recordOverrides", {}) || {};
+  return searchRecords.map((record) => {
+    const override = overrides[record.title];
+    if (!override) return record;
+    return {
+      ...record,
+      ...override,
+      keys: [...record.keys, ...(Array.isArray(override.keys) ? override.keys : [])]
+    };
+  });
+}
 
 function normalize(value) {
-  return value.trim().toLowerCase();
+  if (!usesForeignSearch) {
+    return value.trim().toLowerCase();
+  }
+  return value
+    .trim()
+    .toLocaleLowerCase("fr")
+    .replace(/œ/g, "oe")
+    .replace(/æ/g, "ae")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ");
+}
+
+function tokenize(value) {
+  return normalize(value)
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+}
+
+function makeAcronym(value) {
+  const ignoredWords = new Set([
+    "a", "au", "aux", "d", "de", "des", "du", "en", "et",
+    "l", "la", "le", "les", "un", "une"
+  ]);
+
+  return tokenize(value)
+    .filter((word) => !ignoredWords.has(word))
+    .map((word) => word[0])
+    .join("");
+}
+
+function editDistance(left, right) {
+  const distances = Array.from(
+    { length: left.length + 1 },
+    () => Array(right.length + 1).fill(0)
+  );
+
+  for (let leftIndex = 0; leftIndex <= left.length; leftIndex += 1) {
+    distances[leftIndex][0] = leftIndex;
+  }
+  for (let rightIndex = 0; rightIndex <= right.length; rightIndex += 1) {
+    distances[0][rightIndex] = rightIndex;
+  }
+
+  for (let leftIndex = 1; leftIndex <= left.length; leftIndex += 1) {
+    for (let rightIndex = 1; rightIndex <= right.length; rightIndex += 1) {
+      const substitutionCost = left[leftIndex - 1] === right[rightIndex - 1] ? 0 : 1;
+      distances[leftIndex][rightIndex] = Math.min(
+        distances[leftIndex][rightIndex - 1] + 1,
+        distances[leftIndex - 1][rightIndex] + 1,
+        distances[leftIndex - 1][rightIndex - 1] + substitutionCost
+      );
+
+      const isTransposition = leftIndex > 1
+        && rightIndex > 1
+        && left[leftIndex - 1] === right[rightIndex - 2]
+        && left[leftIndex - 2] === right[rightIndex - 1];
+      if (isTransposition) {
+        distances[leftIndex][rightIndex] = Math.min(
+          distances[leftIndex][rightIndex],
+          distances[leftIndex - 2][rightIndex - 2] + 1
+        );
+      }
+    }
+  }
+
+  return distances[left.length][right.length];
+}
+
+function matchesWord(word, queryWord) {
+  if (word.includes(queryWord)) return true;
+  if (queryWord.length < 4) return false;
+  const allowedDistance = queryWord.length >= 8 ? 2 : 1;
+  return editDistance(word, queryWord) <= allowedDistance;
+}
+
+function matchesForeignQuery(key, query) {
+  const normalizedKey = normalize(key);
+  if (normalizedKey === query || normalizedKey.includes(query)) return true;
+
+  const keyWords = tokenize(normalizedKey);
+  const queryWords = tokenize(query);
+  if (!queryWords.length) return false;
+  if (queryWords.length === 1 && makeAcronym(normalizedKey).startsWith(queryWords[0])) {
+    return true;
+  }
+  return queryWords.every((queryWord) => {
+    return keyWords.some((word) => matchesWord(word, queryWord));
+  });
+}
+
+function matchesSearchKey(key, query) {
+  return usesForeignSearch
+    ? matchesForeignQuery(key, query)
+    : normalize(key) === query;
+}
+
+function localizedSearchHref(href) {
+  if (!href || !usesForeignSearch) return href;
+  const url = new URL(href, window.location.href);
+  url.searchParams.set("lang", "fr");
+  return url.href;
 }
 
 function renderEmpty(message) {
@@ -187,7 +306,7 @@ function renderResults(query, matches) {
   const items = matches.map((item) => `
     <li>
       ${item.href
-        ? `<a href="${item.href}" target="_blank" rel="noopener">${item.title}</a>`
+        ? `<a href="${localizedSearchHref(item.href)}" target="_blank" rel="noopener">${item.title}</a>`
         : `<strong class="search-result-title">${item.title}</strong>`}
       <span>${item.type}</span>
       ${item.image ? `<img class="search-result-clue-image${item.image === windowCharacterScreenshot ? " is-rotated" : ""}" src="${item.image}" alt="${item.imageAlt || ""}">` : ""}
@@ -196,7 +315,11 @@ function renderResults(query, matches) {
   `).join("");
 
   resultBox.innerHTML = `
-    <p class="result-summary">关键词：${query}，找到 ${matches.length} 条旧记录。</p>
+    <p class="result-summary">${usesForeignSearch
+      ? `${searchText("search.summary.keyword", "Mot-clé :")} ${query} · ${matches.length} ${matches.length > 1
+        ? searchText("search.summary.resultsPlural", "résultats")
+        : searchText("search.summary.resultSingular", "résultat")}.`
+      : `关键词：${query}，找到 ${matches.length} 条旧记录。`}</p>
     <ul class="result-list">${items}</ul>
   `;
 }
@@ -213,17 +336,25 @@ function closeModal() {
   input.focus();
 }
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
+
+  await searchI18nReady;
 
   const query = normalize(input.value);
   if (!query) {
-    renderEmpty("请输入关键词。支持姓名、相册名、旧记录编号。");
+    renderEmpty(usesForeignSearch
+      ? searchText(
+        "search.emptyPrompt",
+        "Veuillez saisir un mot-clé : nom, album ou ancien numéro d’enregistrement."
+      )
+      : "请输入关键词。支持姓名、相册名、旧记录编号。");
     openModal();
     return;
   }
 
-  if (query === normalize("张雅琪")) {
+  if (query === normalize("张雅琪")
+    || (usesForeignSearch && matchesForeignQuery("Zhang Yaqi", query))) {
     try {
       window.localStorage.setItem("zhetang6_searched_zhang_yaqi_v1", "true");
     } catch {
@@ -231,12 +362,17 @@ form.addEventListener("submit", (event) => {
     }
   }
 
-  const matches = searchRecords.filter((record) => {
-    return record.keys.some((key) => normalize(key) === query);
+  const matches = getActiveSearchRecords().filter((record) => {
+    return record.keys.some((key) => matchesSearchKey(key, query));
   });
 
   if (!matches.length) {
-    renderEmpty(`没有找到“${query}”的公开记录。请尝试更早的姓名、编号或维护记录关键词。`);
+    renderEmpty(usesForeignSearch
+      ? `${searchText("search.noResultsBefore", "Aucun enregistrement public trouvé pour «")}${query}${searchText(
+        "search.noResultsAfter",
+        " ». Essayez un ancien nom, numéro ou mot-clé de maintenance."
+      )}`
+      : `没有找到“${query}”的公开记录。请尝试更早的姓名、编号或维护记录关键词。`);
     openModal();
     return;
   }
@@ -321,7 +457,8 @@ function renderGuestbookEntry(entry) {
   author.className = "message-author";
   guestId.className = "message-id";
 
-  author.textContent = String(entry.nickname || "匿名").trim() || "匿名";
+  const anonymousName = searchText("school.guestbook.anonymous", "匿名");
+  author.textContent = String(entry.nickname || anonymousName).trim() || anonymousName;
   guestId.textContent = "guest2094";
   time.textContent = formatGuestbookTime(entry.createdAt);
   time.dateTime = entry.createdAt;
@@ -339,19 +476,22 @@ function publishGuestbookEntry() {
     } catch {
       // 本地存储不可用时不影响留言次数限制。
     }
-    showGuestbookToast("你已经发表一次观点了，请给其他同学留点位置奥");
+    showGuestbookToast(searchText(
+      "school.guestbook.alreadyPublished",
+      "你已经发表一次观点了，请给其他同学留点位置奥"
+    ));
     return;
   }
 
   const message = guestbookMessage?.value.trim() || "";
   if (!message) {
-    showGuestbookToast("请输入留言内容。");
+    showGuestbookToast(searchText("school.guestbook.emptyMessage", "请输入留言内容。"));
     guestbookMessage?.focus();
     return;
   }
 
   cachedGuestbookEntry = {
-    nickname: guestbookName?.value.trim() || "匿名",
+    nickname: guestbookName?.value.trim() || searchText("school.guestbook.anonymous", "匿名"),
     message,
     createdAt: new Date().toISOString()
   };
@@ -364,7 +504,7 @@ function publishGuestbookEntry() {
 
   renderGuestbookEntry(cachedGuestbookEntry);
   if (guestbookMessage) guestbookMessage.value = "";
-  showGuestbookToast("留言发表成功。");
+  showGuestbookToast(searchText("school.guestbook.success", "留言发表成功。"));
 }
 
 if (cachedGuestbookEntry) {

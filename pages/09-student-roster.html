@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-i18n-bundles="yearbook-common,page-09">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>学生名单</title>
+  <title data-i18n="page09.title">学生名单</title>
   <link rel="stylesheet" href="../styles.css?v=20260801-clues5">
 </head>
 <body>
@@ -11,32 +11,32 @@
     <header class="site-header">
       <div class="header-main">
         <div>
-          <h1><a class="site-home-link" href="../school.html">折棠6中同窗录</a></h1>
+          <h1><a class="site-home-link" href="../school.html" data-i18n="yearbook.siteTitle">折棠6中同窗录</a></h1>
         </div>
       </div>
-      <div class="old-nav site-status-bar">当前为只读镜像</div>
+      <div class="old-nav site-status-bar" data-i18n="yearbook.readOnly">当前为只读镜像</div>
     </header>
 
     <main class="article-layout">
       <article class="panel article-panel roster-panel">
-        <h2>学生名单</h2>
+        <h2 data-i18n="page09.title">学生名单</h2>
         <div class="article-copy roster-intro">
-          <p>以下为高三（7）班毕业前通讯录镜像。姓名、职务和联系方式按旧表顺序保留，前几行是班级主要人员，其余同学信息由站点自动补全。</p>
-          <p>为了保护隐私，手机号均已脱敏。</p>
+          <p data-i18n="page09.intro1">以下为高三（7）班毕业前通讯录镜像。姓名、职务和联系方式按旧表顺序保留，前几行是班级主要人员，其余同学信息由站点自动补全。</p>
+          <p data-i18n="page09.intro2">为了保护隐私，手机号均已脱敏。</p>
         </div>
 
-        <div class="roster-table-wrap" aria-label="学生名单表格">
+        <div class="roster-table-wrap" aria-label="学生名单表格" data-i18n-aria-label="page09.tableLabel">
           <table class="roster-table">
             <thead>
               <tr>
-                <th scope="col">序号</th>
-                <th scope="col">姓名</th>
-                <th scope="col">职务</th>
-                <th scope="col">联系方式</th>
-                <th scope="col">备注</th>
+                <th scope="col" data-i18n="page09.columns.number">序号</th>
+                <th scope="col" data-i18n="page09.columns.name">姓名</th>
+                <th scope="col" data-i18n="page09.columns.role">职务</th>
+                <th scope="col" data-i18n="page09.columns.contact">联系方式</th>
+                <th scope="col" data-i18n="page09.columns.note">备注</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody data-i18n-text-map="page09.cells">
               <tr class="key-roster-row">
                 <td>01</td>
                 <td>梁致远</td>
@@ -409,16 +409,22 @@
     </main>
 
     <footer class="site-footer">
-      <p>折棠6中同窗录 · 非公开纪念站 · 页面编码 UTF-8</p>
-      <p class="footer-meta">建议使用 1024×768 分辨率浏览。部分早期资料仍在整理。<span class="page-index-note">5/33</span></p>
+      <p data-i18n="yearbook.footer.primary">折棠6中同窗录 · 非公开纪念站 · 页面编码 UTF-8</p>
+      <p class="footer-meta"><span data-i18n="yearbook.footer.meta">建议使用 1024×768 分辨率浏览。部分早期资料仍在整理。</span><span class="page-index-note">5/33</span></p>
     </footer>
   </div>
+  <script src="../i18n.js"></script>
   <script>
     if (new URLSearchParams(window.location.search).get("view") === "dark") {
       document.body.classList.add("roster-dark-page");
-      document.title = "学生名单 · 黑暗版本";
+      const updateDarkTitle = () => {
+        document.title = window.gameI18n?.t("page09.darkTitle", "学生名单 · 黑暗版本")
+          || "学生名单 · 黑暗版本";
+      };
+      updateDarkTitle();
+      window.gameI18n?.ready.then(updateDarkTitle);
     }
   </script>
-  <script src="../pagination.js"></script>
+  <script src="../pagination.js?v=20260806-i18n1"></script>
 </body>
 </html>

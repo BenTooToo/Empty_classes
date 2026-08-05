@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-i18n-bundles="index,opening-intro">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>如梦初醒</title>
+  <title data-i18n="page.initialTitle">如梦初醒</title>
   <link id="openingFavicon" rel="icon" type="image/svg+xml" href="pics/black-square-favicon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="forum-page opening-active">
-  <div class="opening-intro" id="openingIntro" role="dialog" aria-modal="true" aria-label="游戏开场介绍">
+  <div class="opening-intro" id="openingIntro" role="dialog" aria-modal="true" aria-label="游戏开场介绍" data-i18n-aria-label="opening.dialogLabel">
     <main class="ending-choice-stage" aria-live="polite">
       <p class="ending-choice-text" id="openingIntroText"></p>
       <div class="ending-choice-options" id="openingIntroOptions" hidden></div>
-      <p class="ending-choice-hint" id="openingIntroHint">点击鼠标左键继续</p>
+      <p class="ending-choice-hint" id="openingIntroHint" data-i18n="opening.continueHint">点击鼠标左键继续</p>
     </main>
   </div>
   <div class="forum-shell">
@@ -21,8 +21,8 @@
         <div class="forum-mark" aria-hidden="true">BUG</div>
         <div>
           <p class="forum-kicker">Archive / Web / Local BBS</p>
-          <h1>黑箱同城</h1>
-          <p>老网站、废弃页面、奇怪跳转集中贴。请不要在陌生页面输入真实信息。</p>
+          <h1 data-i18n="forum.brand">黑箱同城</h1>
+          <p data-i18n="forum.description">老网站、废弃页面、奇怪跳转集中贴。请不要在陌生页面输入真实信息。</p>
         </div>
       </div>
     </header>
@@ -30,14 +30,14 @@
     <main class="forum-layout">
       <aside class="forum-sidebar">
         <section class="forum-box account-box">
-          <h2>当前访问</h2>
+          <h2 data-i18n="forum.account.heading">当前访问</h2>
           <dl>
-            <dt>昵称</dt>
-            <dd>肖云</dd>
-            <dt>权限</dt>
-            <dd>游客</dd>
-            <dt>访问来源</dt>
-            <dd>论坛推荐</dd>
+            <dt data-i18n="forum.account.nicknameLabel">昵称</dt>
+            <dd data-i18n="names.xiaoYun">肖云</dd>
+            <dt data-i18n="forum.account.permissionLabel">权限</dt>
+            <dd data-i18n="forum.account.guest">游客</dd>
+            <dt data-i18n="forum.account.sourceLabel">访问来源</dt>
+            <dd data-i18n="forum.account.sourceValue">论坛推荐</dd>
           </dl>
         </section>
 
@@ -45,99 +45,100 @@
 
       <section class="thread-column" id="thread">
         <div class="thread-titlebar">
-          <p>技术闲聊 / 旧站考古</p>
-          <h2>盘点那些bug特别多的网站</h2>
+          <p data-i18n="forum.thread.category">技术闲聊 / 旧站考古</p>
+          <h2 data-i18n="forum.thread.title">盘点那些bug特别多的网站</h2>
         </div>
 
         <article class="forum-post">
           <div class="post-user">
-            <strong>楼主</strong>
-            <span>bug收集员</span>
+            <strong data-i18n="forum.posts.op.floor">楼主</strong>
+            <span data-i18n="forum.posts.op.user">bug收集员</span>
           </div>
           <div class="post-body">
             <time data-day="yesterday" data-clock="22:48">2026-05-25 22:48</time>
-            <p>先开个坑，大家把见过的离谱旧站都丢这里。打不开、乱码、搜索框乱吐东西、后台入口没关的都算。</p>
-            <p>只盘点，不攻击，不爆破，看到能访问的旧页面也别乱填资料。</p>
+            <p data-i18n="forum.posts.op.body1">先开个坑，大家把见过的离谱旧站都丢这里。打不开、乱码、搜索框乱吐东西、后台入口没关的都算。</p>
+            <p data-i18n="forum.posts.op.body2">只盘点，不攻击，不爆破，看到能访问的旧页面也别乱填资料。</p>
           </div>
         </article>
 
         <article class="forum-post">
           <div class="post-user">
-            <strong>2楼</strong>
-            <span>路过一下</span>
+            <strong data-i18n="forum.posts.floor2.floor">2楼</strong>
+            <span data-i18n="forum.posts.floor2.user">路过一下</span>
           </div>
           <div class="post-body">
             <time data-day="yesterday" data-clock="22:51">2026-05-25 22:51</time>
-            <p>占楼。以前学校机房那个选课系统算不算？点三次刷新能把上届名单刷出来。</p>
+            <p data-i18n="forum.posts.floor2.body">占楼。以前学校机房那个选课系统算不算？点三次刷新能把上届名单刷出来。</p>
           </div>
         </article>
 
         <article class="forum-post highlight-post">
           <div class="post-user">
-            <strong>3楼</strong>
-            <span>灰色缓存</span>
+            <strong data-i18n="forum.posts.floor3.floor">3楼</strong>
+            <span data-i18n="forum.posts.floor3.user">灰色缓存</span>
           </div>
           <div class="post-body">
             <time data-day="yesterday" data-clock="23:07">2026-05-25 23:07</time>
-            <p>我先来一个：<strong>折棠6中同窗录</strong>。不知道是谁做的，像是同学自己搭的纪念站，网站停止维护好几年了，页面还停在旧式同学录风格。</p>
-            <p>最离谱的是它那个内置搜索引擎。搜相册编号、姓名、留言关键词，会把一些内网路径和数据库备份标题也翻出来，什么缺席名单、留言恢复、后台备注全混在公开结果里，特别搞笑。</p>
+            <p><span data-i18n="forum.posts.floor3.body1Before">我先来一个：</span><strong data-i18n="site.alumniDirectory">折棠6中同窗录</strong><span data-i18n="forum.posts.floor3.body1After">。不知道是谁做的，像是同学自己搭的纪念站，网站停止维护好几年了，页面还停在旧式同学录风格。</span></p>
+            <p data-i18n="forum.posts.floor3.body2">最离谱的是它那个内置搜索引擎。搜相册编号、姓名、留言关键词，会把一些内网路径和数据库备份标题也翻出来，什么缺席名单、留言恢复、后台备注全混在公开结果里，特别搞笑。</p>
             <p class="link-line">
-              传送门：
-              <a class="thread-link" href="school.html">折棠6中同窗录</a>
+              <span data-i18n="forum.portal">传送门：</span>
+              <a class="thread-link" href="school.html" data-i18n="site.alumniDirectory">折棠6中同窗录</a>
             </p>
           </div>
         </article>
 
         <article class="forum-post">
           <div class="post-user">
-            <strong>4楼</strong>
-            <span>旧网盘考古</span>
+            <strong data-i18n="forum.posts.floor4.floor">4楼</strong>
+            <span data-i18n="forum.posts.floor4.user">旧网盘考古</span>
           </div>
           <div class="post-body">
             <time data-day="yesterday" data-clock="23:13">2026-05-25 23:13</time>
-            <p>卧槽这个网站我知道，前几年不是爆出来有好几个死亡事故都是这个班的同学么，这种网站我是真的不敢看啊</p>
+            <p data-i18n="forum.posts.floor4.body">卧槽这个网站我知道，前几年不是爆出来有好几个死亡事故都是这个班的同学么，这种网站我是真的不敢看啊</p>
           </div>
         </article>
 
         <article class="forum-post">
           <div class="post-user">
-            <strong>5楼</strong>
-            <span>路过吃瓜</span>
+            <strong data-i18n="forum.posts.floor5.floor">5楼</strong>
+            <span data-i18n="forum.posts.floor5.user">路过吃瓜</span>
           </div>
           <div class="post-body">
             <time data-day="yesterday" data-clock="23:19">2026-05-25 23:19</time>
-            <p>坏了坏了，本来想找个乐子，结果找的真的闹鬼网站了</p>
+            <p data-i18n="forum.posts.floor5.body">坏了坏了，本来想找个乐子，结果找的真的闹鬼网站了</p>
           </div>
         </article>
 
         <article class="forum-post" data-forum-floor="6">
           <div class="post-user">
-            <strong>6楼</strong>
-            <span>404今天也在</span>
+            <strong data-i18n="forum.posts.floor6.floor">6楼</strong>
+            <span data-i18n="forum.posts.floor6.user">404今天也在</span>
           </div>
           <div class="post-body">
             <time data-day="today" data-clock="00:02">2026-05-26 00:02</time>
-            <p>我点了，确实很旧。那个访问计数器还在跳，但留言时间都停在几年前。搜索“缺席”会出来一些很不像公开网页的东西。</p>
+            <p data-i18n="forum.posts.floor6.body">我点了，确实很旧。那个访问计数器还在跳，但留言时间都停在几年前。搜索“缺席”会出来一些很不像公开网页的东西。</p>
           </div>
         </article>
 
         <article class="forum-post quiet-post" data-forum-system>
           <div class="post-user">
-            <strong>系统提示</strong>
-            <span>推荐算法</span>
+            <strong data-i18n="forum.system.name">系统提示</strong>
+            <span data-i18n="forum.system.user">推荐算法</span>
           </div>
           <div class="post-body">
             <time data-day="today" data-clock="02:16">2026-05-26 02:16</time>
-            <p data-system-message>该主题已根据你的浏览记录置顶。</p>
+            <p data-system-message data-i18n="forum.system.pinned">该主题已根据你的浏览记录置顶。</p>
           </div>
         </article>
       </section>
     </main>
 
     <footer class="forum-footer">
-      <p class="footer-meta">黑箱同城 · 页面缓存来自公开主题索引 · 当前会话：guest_xiaoyun<span class="page-index-note">0/33</span></p>
+      <p class="footer-meta"><span data-i18n="forum.footer">黑箱同城 · 页面缓存来自公开主题索引 · 当前会话：guest_xiaoyun</span><span class="page-index-note">0/33</span></p>
     </footer>
   </div>
+  <script src="i18n.js"></script>
   <script>
     (() => {
       const pad = (value) => String(value).padStart(2, "0");
@@ -156,7 +157,7 @@
         yesterday: formatDate(yesterday)
       };
       const minutesSinceMidnight = now.getHours() * 60 + now.getMinutes();
-      const warningMessage = "据统计不睡觉玩恐怖游戏会导致猝死，本2兔推荐你睡醒了再玩会有更好的游戏体验";
+      const t = (key, fallback) => window.gameI18n?.t(key, fallback) ?? fallback;
       const floorSixPost = document.querySelector('[data-forum-floor="6"]');
       const systemPost = document.querySelector("[data-forum-system]");
       const systemTime = systemPost?.querySelector("time");
@@ -175,11 +176,19 @@
         floorSixPost.hidden = minutesSinceMidnight < 2;
       }
 
-      if (systemTime && systemMessage && minutesSinceMidnight < 5 * 60) {
-        systemTime.textContent = "时间异常";
-        systemTime.removeAttribute("datetime");
-        systemMessage.textContent = warningMessage;
-      }
+      const updateLateNightWarning = () => {
+        if (systemTime && systemMessage && minutesSinceMidnight < 5 * 60) {
+          systemTime.textContent = t("forum.system.abnormalTime", "时间异常");
+          systemTime.removeAttribute("datetime");
+          systemMessage.textContent = t(
+            "forum.system.lateNightWarning",
+            "据统计不睡觉玩恐怖游戏会导致猝死，本2兔推荐你睡醒了再玩会有更好的游戏体验"
+          );
+        }
+      };
+
+      updateLateNightWarning();
+      window.gameI18n?.ready.then(updateLateNightWarning);
     })();
   </script>
   <script src="image-cache.js"></script>
