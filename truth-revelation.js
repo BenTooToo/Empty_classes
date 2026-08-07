@@ -31,6 +31,7 @@ function finishTyping() {
 }
 
 function typeLine(text) {
+  text = window.endingI18n?.translate(text) || text;
   window.clearInterval(typingTimer);
   currentText = text;
   storyText.textContent = "";
@@ -59,12 +60,12 @@ function playEndingAnimation() {
   } catch {
     // 本地存储不可用时保持普通结尾动画。
   }
-  endingAnimation.setAttribute("aria-label", "本2兔出品");
-  endingAnimation.innerHTML = '<p class="afterstory-ending-producer">本2兔出品</p>';
+  endingAnimation.setAttribute("aria-label", window.endingI18n?.translate("本2兔出品") || "本2兔出品");
+  endingAnimation.innerHTML = `<p class="afterstory-ending-producer">${window.endingI18n?.translate("本2兔出品") || "本2兔出品"}</p>`;
   document.body.appendChild(endingAnimation);
   document.body.classList.add("afterstory-ending-active");
 
-  window.setTimeout(() => window.location.assign("34-author-note.html"), 4800);
+  window.setTimeout(() => window.location.assign(window.endingI18n?.localHref("34-author-note.html") || "34-author-note.html"), 4800);
 }
 
 function advanceStory(event) {
@@ -88,4 +89,4 @@ document.addEventListener("keydown", (event) => {
   advanceStory(event);
 });
 
-typeLine(narration[lineIndex++]);
+window.gameI18n?.ready.then(() => typeLine(narration[lineIndex++]));

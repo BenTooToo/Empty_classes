@@ -3,6 +3,11 @@ const sentinel = document.querySelector('#ritualInfiniteSentinel');
 const pad = (value) => String(value).padStart(2, '0');
 let nextFloor = 9;
 let loading = false;
+let translationsReady = !window.gameI18n?.ready;
+
+function ritualText(key, fallback) {
+  return window.gameI18n?.t(key, fallback) || fallback;
+}
 
 function formatReplyTime() {
   const now = new Date();
@@ -20,8 +25,8 @@ function appendReplies(amount = 10) {
     const post = document.createElement('article');
     post.className = 'forum-post ritual-confirmed-post ritual-generated-post';
     post.innerHTML = `
-      <div class="post-user"><strong>${floor}楼</strong><span>游客</span></div>
-      <div class="post-body"><time datetime="${label.replace(' ', 'T')}">${label}</time><p>已经灵验，谢谢楼主。</p></div>
+      <div class="post-user"><strong>${ritualText("main12.floor", `${floor}楼`).replace("{floor}", floor)}</strong><span>${ritualText("main12.guest", "游客")}</span></div>
+      <div class="post-body"><time datetime="${label.replace(' ', 'T')}">${label}</time><p>${ritualText("main12.confirmed", "已经灵验，谢谢楼主。")}</p></div>
     `;
     fragment.appendChild(post);
   }
@@ -30,10 +35,17 @@ function appendReplies(amount = 10) {
   loading = false;
 }
 
-appendReplies(12);
+if (window.gameI18n?.ready) {
+  window.gameI18n.ready.then(() => {
+    translationsReady = true;
+    appendReplies(12);
+  });
+} else {
+  appendReplies(12);
+}
 
 const replyObserver = new IntersectionObserver((entries) => {
-  if (entries.some((entry) => entry.isIntersecting)) {
+  if (translationsReady && entries.some((entry) => entry.isIntersecting)) {
     appendReplies(12);
   }
 }, { rootMargin: '500px 0px' });

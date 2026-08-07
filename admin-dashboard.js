@@ -13,6 +13,10 @@ const storyLockRequirements = {
   "art-soul-return-ritual": "需要首先阅读“美术委员日记”，才能解锁“奥摩耶他返魂仪式详解”。"
 };
 
+function dashboardText(key, fallback) {
+  return window.gameI18n?.t(key, fallback) || fallback;
+}
+
 function isPermanentlyUnlocked(storageKey) {
   try {
     return window.localStorage.getItem(storageKey) === "true";
@@ -25,7 +29,9 @@ function updateFileLockStatuses() {
   document.querySelectorAll("[data-lock-status]").forEach((status) => {
     const storageKey = unlockStorageKeys[status.dataset.lockStatus];
     const unlocked = storageKey && isPermanentlyUnlocked(storageKey);
-    status.textContent = unlocked ? "已解锁" : "已上锁";
+    status.textContent = unlocked
+      ? dashboardText("main1420.unlocked", "已解锁")
+      : dashboardText("main1420.locked", "已上锁");
     status.classList.toggle("is-unlocked", Boolean(unlocked));
   });
 }
@@ -42,9 +48,9 @@ loadingOverlay.innerHTML = `
   <form class="role-file-interrupt-dialog" id="roleFileInterruptDialog" autocomplete="off" hidden>
     <div class="role-file-interrupt-header">
       <strong>读取故障</strong>
-      <button class="role-file-interrupt-close" id="roleFileInterruptClose" type="button" aria-label="退出读取故障">退出</button>
+      <button class="role-file-interrupt-close" id="roleFileInterruptClose" type="button" aria-label="退出读取故障" data-i18n-aria-label="main1420.exitFailureLabel">退出</button>
     </div>
-    <p>该网站已经被<span class="encrypted-redaction" aria-label="加密内容">██████</span>加密，请输入密匙进入。</p>
+    <p>该网站已经被<span class="encrypted-redaction" aria-label="加密内容" data-i18n-aria-label="main1420.encryptedLabel">██████</span>加密，请输入密匙进入。</p>
     <label for="roleFileSecret">密匙</label>
     <input id="roleFileSecret" type="password" autocomplete="off" required>
     <button type="submit">继续读取</button>
@@ -53,7 +59,7 @@ loadingOverlay.innerHTML = `
   <div class="role-file-interrupt-dialog role-story-lock-dialog" id="roleStoryLockDialog" role="dialog" aria-modal="true" aria-labelledby="roleStoryLockTitle" hidden>
     <div class="role-file-interrupt-header">
       <strong id="roleStoryLockTitle">访问受限</strong>
-      <button class="role-file-interrupt-close" id="roleStoryLockClose" type="button" aria-label="关闭访问受限提示">退出</button>
+      <button class="role-file-interrupt-close" id="roleStoryLockClose" type="button" aria-label="关闭访问受限提示" data-i18n-aria-label="main1420.closeRestrictedLabel">退出</button>
     </div>
     <p id="roleStoryLockMessage"></p>
     <button id="roleStoryLockReturn" type="button">返回文件列表</button>
@@ -95,7 +101,7 @@ function closeFileOverlay() {
   loadingStarted = false;
   secretInput.value = "";
   secretMessage.textContent = "";
-  loadingText.textContent = "正在读取文件...";
+  loadingText.textContent = dashboardText("main1420.reading", "正在读取文件...");
   loadingRing.style.setProperty("--file-progress", "0deg");
 }
 
@@ -124,8 +130,11 @@ fileLinks.forEach((link) => {
 
     if (storyFileLocked) {
       loadingRing.style.setProperty("--file-progress", "180deg");
-      loadingText.textContent = "文件读取权限不足";
-      storyLockMessage.textContent = storyLockRequirements[storyLockId];
+      loadingText.textContent = dashboardText("main1420.insufficient", "文件读取权限不足");
+      const requirementKey = storyLockId === "sports-familiar-self"
+        ? "main1420.sportsRequirement"
+        : "main1420.artRequirement";
+      storyLockMessage.textContent = dashboardText(requirementKey, storyLockRequirements[storyLockId]);
       storyLockDialog.hidden = false;
       storyLockClose.focus();
       return;
@@ -143,14 +152,14 @@ fileLinks.forEach((link) => {
 
       if (isSoulReturnLog && !soulReturnUnlocked && progress >= 0.5) {
         loadingRing.style.setProperty("--file-progress", "180deg");
-        loadingText.textContent = "读取在 50% 处发生故障";
+        loadingText.textContent = dashboardText("main1420.halfFailure", "读取在 50% 处发生故障");
         interruptDialog.hidden = false;
         secretInput.focus();
 
         interruptDialog.onsubmit = (submitEvent) => {
           submitEvent.preventDefault();
           if (!["pieux", "pleux"].includes(secretInput.value)) {
-            secretMessage.textContent = "密匙错误";
+            secretMessage.textContent = dashboardText("main1420.badKey", "密匙错误");
             secretInput.value = "";
             secretInput.focus();
             return;
@@ -159,7 +168,7 @@ fileLinks.forEach((link) => {
           window.localStorage.setItem(unlockStorageKeys["soul-return"], "true");
           updateFileLockStatuses();
           interruptDialog.hidden = true;
-          loadingText.textContent = "密匙正确，继续读取文件...";
+          loadingText.textContent = dashboardText("main1420.goodKey", "密匙正确，继续读取文件...");
           const resumedAt = performance.now();
 
           function resumeProgress(resumeNow) {

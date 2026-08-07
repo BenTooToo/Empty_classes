@@ -171,7 +171,7 @@ Object.entries(transformationStories).forEach(([name, [opening, middle, ending]]
 const wish = Object.prototype.hasOwnProperty.call(stories, requestedWish)
   ? requestedWish
   : "实现自己的愿望";
-const story = stories[wish] || [
+const originalStory = stories[wish] || [
   "你重新睁开双眼，周围的一切似乎都没有变化，只有灵魂深处那阵空缺告诉你，[[愿望已经被实现了]]。",
   "从今天开始，故事会通向哪里，没有神明替你写下答案。也许真正的选择，直到现在才刚刚开始……"
 ];
@@ -194,10 +194,38 @@ function appendHighlightedText(paragraph, text) {
   paragraph.append(text.slice(lastIndex));
 }
 
-story.forEach((paragraphText) => {
-  const paragraph = document.createElement("p");
-  appendHighlightedText(paragraph, paragraphText);
-  copy.append(paragraph);
-});
+function renderEnding() {
+  const localizedWish = window.endingI18n?.translate(wish) || wish;
+  const localizedStories = window.gameI18n?.get("endingFlow.desireStories", {}) || {};
+  let story = originalStory;
+  if (window.gameI18n?.locale === "fr") {
+    const specificStory = localizedStories[wish];
+    if (Array.isArray(specificStory)) {
+      story = specificStory;
+    } else if (typeof specificStory === "string") {
+      story = [specificStory];
+    } else if (wish.startsWith("成为")) {
+      story = [
+        `Votre souhait s'accomplit : vous devenez ${localizedWish.replace(/^Devenir\s+/i, "")}. `
+          + "Le langage humain s'éloigne peu à peu, tandis que vos nouveaux sens composent un monde entièrement différent.",
+        "Votre ancienne mémoire demeure pourtant intacte. Il vous appartient désormais de décider ce que cette nouvelle existence fera de vous."
+      ];
+    } else {
+      story = [
+        `Votre souhait — « ${localizedWish} » — s'est réalisé. Le monde autour de vous commence déjà à en porter les conséquences.`,
+        "Aucun dieu n'écrira la suite à votre place : le véritable choix ne fait peut-être que commencer."
+      ];
+    }
+  }
 
-document.title = `结局3 · ${wish}`;
+  story.forEach((paragraphText) => {
+    const paragraph = document.createElement("p");
+    appendHighlightedText(paragraph, paragraphText);
+    copy.append(paragraph);
+  });
+  document.title = window.gameI18n?.locale === "fr"
+    ? `Fin 3 · ${localizedWish}`
+    : `结局3 · ${wish}`;
+}
+
+window.gameI18n?.ready.then(renderEnding);

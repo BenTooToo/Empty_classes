@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-i18n-bundles="yearbook-common,main-18">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>哈希加密器</title>
+  <title data-i18n="main18.title">哈希加密器</title>
   <link rel="stylesheet" href="../styles.css">
 </head>
-<body class="role-admin-page theme-dark theme-monitor hash-cracker-page">
+<body class="role-admin-page theme-dark theme-monitor hash-cracker-page" data-i18n-text-map="main18.text">
   <div class="role-admin-shell hash-cracker-shell">
     <header class="role-admin-header role-detail-header">
       <a class="role-admin-back" href="admin-monitor-dashboard.html">返回后台</a>
@@ -21,11 +21,11 @@
         <h2 id="hashUnlockTitle">程序锁定</h2>
         <form class="pin-form" id="pinForm" autocomplete="off">
           <p class="hash-recovery-success" id="hashRecoverySuccess" role="status" hidden>现在可以自由尝试密码</p>
-          <div class="pin-boxes" aria-label="四位数密码">
-            <input class="pin-box" id="pinDigit1" type="text" inputmode="numeric" maxlength="1" aria-label="第 1 位密码">
-            <input class="pin-box" id="pinDigit2" type="text" inputmode="numeric" maxlength="1" aria-label="第 2 位密码">
-            <input class="pin-box" id="pinDigit3" type="text" inputmode="numeric" maxlength="1" aria-label="第 3 位密码">
-            <input class="pin-box" id="pinDigit4" type="text" inputmode="numeric" maxlength="1" aria-label="第 4 位密码">
+          <div class="pin-boxes" aria-label="四位数密码" data-i18n-aria-label="main18.pinLabel">
+            <input class="pin-box" id="pinDigit1" type="text" inputmode="numeric" maxlength="1" aria-label="第 1 位密码" data-i18n-aria-label="main18.pin1Label">
+            <input class="pin-box" id="pinDigit2" type="text" inputmode="numeric" maxlength="1" aria-label="第 2 位密码" data-i18n-aria-label="main18.pin2Label">
+            <input class="pin-box" id="pinDigit3" type="text" inputmode="numeric" maxlength="1" aria-label="第 3 位密码" data-i18n-aria-label="main18.pin3Label">
+            <input class="pin-box" id="pinDigit4" type="text" inputmode="numeric" maxlength="1" aria-label="第 4 位密码" data-i18n-aria-label="main18.pin4Label">
           </div>
           <button type="submit">解锁</button>
           <p class="pin-error" id="pinError" role="status" aria-live="polite" hidden></p>
@@ -43,7 +43,7 @@
           <p class="pin-error" id="hashLockoutHint" role="status"></p>
           <p>请输入单词 <code>unlock</code> 来重新尝试输入密码</p>
           <label for="hashRecoveryInput">恢复指令</label>
-          <input id="hashRecoveryInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="输入恢复指令">
+          <input id="hashRecoveryInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="输入恢复指令" data-i18n-aria-label="main18.recoveryLabel">
         </div>
       </section>
 
@@ -51,7 +51,7 @@
         <h2 id="hashToolTitle">请输入日期</h2>
         <form class="hash-date-form" id="hashDateForm" autocomplete="off">
           <div class="hash-date-row">
-            <input id="hashDateInput" name="hashDateInput" type="text" inputmode="numeric" placeholder="例如: 20040618" aria-label="请输入八位年月日日期" data-history-key="hash-date">
+            <input id="hashDateInput" name="hashDateInput" type="text" inputmode="numeric" placeholder="例如: 20040618" aria-label="请输入八位年月日日期" data-history-key="hash-date" data-i18n-placeholder="main18.datePlaceholder" data-i18n-aria-label="main18.dateLabel">
             <button type="submit">生成</button>
           </div>
         </form>
@@ -61,12 +61,13 @@
   </div>
 
   <div class="hash-jumpscare" id="hashJumpscare" hidden aria-hidden="true">
-    <img class="hash-jumpscare-original" src="../pics/hash-bloodshot-eyes-jumpscare.webp" alt="一双布满血丝、直视屏幕的眼睛">
-    <img class="safe-jumpscare-image" src="../pics/safe-jumpscare.svg" alt="这是一个跳杀">
+    <img class="hash-jumpscare-original" src="../pics/hash-bloodshot-eyes-jumpscare.webp" alt="一双布满血丝、直视屏幕的眼睛" data-i18n-alt="main18.eyesAlt">
+    <img class="safe-jumpscare-image" src="../pics/safe-jumpscare.svg" alt="这是一个跳杀" data-i18n-alt="main18.jumpscareAlt">
   </div>
 
-  <script src="../admin-hash-cracker.js"></script>
+  <script src="../i18n.js?v=20260807-i18n2"></script>
+  <script src="../admin-hash-cracker.js?v=20260807-i18n2"></script>
   <script src="../input-history.js"></script>
-  <script src="../pagination.js"></script>
+  <script src="../pagination.js?v=20260807-i18n2"></script>
 </body>
 </html>

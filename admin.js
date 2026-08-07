@@ -39,11 +39,22 @@ const loadingPanel = document.querySelector("#loadingPanel");
 const loadingLine = document.querySelector("#loadingLine");
 const loadingBar = document.querySelector("#loadingBar");
 
+function adminText(key, fallback) {
+  return window.gameI18n?.t(key, fallback) || fallback;
+}
+
+function localizedAdminHref(href) {
+  if (window.gameI18n?.locale !== "fr") return href;
+  const url = new URL(href, window.location.href);
+  url.searchParams.set("lang", "fr");
+  return url.href;
+}
+
 const loadingSteps = [
-  { text: "正在验证账号权限...", width: "26%" },
-  { text: "正在读取后台文件列表...", width: "54%" },
-  { text: "正在恢复只读镜像...", width: "78%" },
-  { text: "验证通过，正在打开后台...", width: "100%" }
+  { key: "main13.loading.verify", text: "正在验证账号权限...", width: "26%" },
+  { key: "main13.loading.files", text: "正在读取后台文件列表...", width: "54%" },
+  { key: "main13.loading.archive", text: "正在恢复只读镜像...", width: "78%" },
+  { key: "main13.loading.open", text: "验证通过，正在打开后台...", width: "100%" }
 ];
 
 function normalize(value) {
@@ -68,8 +79,8 @@ loginForm.addEventListener("submit", (event) => {
   const account = findAccount(usernameInput.value, passwordInput.value);
 
   if (!account) {
-    adminState.textContent = "验证失败";
-    message.textContent = "用户名或密码不正确。";
+    adminState.textContent = adminText("main13.loginFailedState", "验证失败");
+    message.textContent = adminText("main13.loginFailedMessage", "用户名或密码不正确。");
     passwordInput.value = "";
     passwordInput.focus();
     return;
@@ -77,20 +88,20 @@ loginForm.addEventListener("submit", (event) => {
 
   sessionStorage.setItem("zt6AdminAccount", account.id);
   sessionStorage.setItem("zt6AdminDisplayName", account.displayName);
-  adminState.textContent = "验证通过";
+  adminState.textContent = adminText("main13.loginSuccessState", "验证通过");
   message.textContent = "";
   loginPanel.hidden = true;
   loadingPanel.hidden = false;
 
   loadingSteps.forEach((step, index) => {
     window.setTimeout(() => {
-      loadingLine.textContent = step.text;
+      loadingLine.textContent = adminText(step.key, step.text);
       loadingBar.style.width = step.width;
     }, index * 420);
   });
 
   window.setTimeout(() => {
-    window.location.assign(account.href);
+    window.location.assign(localizedAdminHref(account.href));
   }, loadingSteps.length * 420 + 260);
 });
 

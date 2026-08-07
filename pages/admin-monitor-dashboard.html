@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-i18n-bundles="yearbook-common,main-14-20-dashboard">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>班长后台</title>
+  <title data-i18n="main1420.monitorTitle">班长后台</title>
   <link rel="stylesheet" href="../styles.css">
 </head>
-<body class="role-admin-page theme-dark theme-monitor">
+<body class="role-admin-page theme-dark theme-monitor" data-i18n-text-map="main1420.text">
   <div class="role-admin-shell">
     <header class="role-admin-header">
       <div>
@@ -39,7 +39,7 @@
         <ul class="role-file-list">
           <li class="role-file-parent">
             <a href="admin-file-view.html?role=monitor&amp;file=monitor-diary">班长日记</a>
-            <ul class="role-file-attachments" aria-label="班长日记的附属文件">
+            <ul class="role-file-attachments" aria-label="班长日记的附属文件" data-i18n-aria-label="main1420.monitorAttachmentsLabel">
               <li><div class="role-file-row"><a href="admin-hash-cracker.html"><span class="role-file-attachment-name">哈希加密器</span></a><span class="role-file-status" data-lock-status="hash">已上锁</span></div></li>
             </ul>
           </li>
@@ -47,7 +47,7 @@
           <li><div class="role-file-row"><a href="admin-file-view.html?role=monitor&amp;file=absence-correction">缺席名单修正</a><span class="role-file-status is-unlocked">已解锁</span></div></li>
           <li class="role-file-parent">
             <div class="role-file-row"><a href="password_is_shxao.html">奥摩耶他返魂录</a><span class="role-file-status" data-lock-status="soul-return">已上锁</span></div>
-            <ul class="role-file-attachments" aria-label="返魂录的附属文件">
+            <ul class="role-file-attachments" aria-label="返魂录的附属文件" data-i18n-aria-label="main1420.soulAttachmentsLabel">
               <li><a href="admin-file-view.html?role=monitor&amp;file=monitor-memo"><span class="role-file-attachment-name">便签</span></a></li>
             </ul>
           </li>
@@ -55,7 +55,8 @@
       </section>
     </main>
   </div>
-  <script src="../admin-dashboard.js"></script>
-  <script src="../pagination.js"></script>
+  <script src="../i18n.js?v=20260807-i18n2"></script>
+  <script src="../admin-dashboard.js?v=20260807-i18n2"></script>
+  <script src="../pagination.js?v=20260807-i18n2"></script>
 </body>
 </html>

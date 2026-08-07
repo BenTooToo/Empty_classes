@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-i18n-bundles="yearbook-common,remaining" data-i18n-text-map="remaining.text" data-i18n-attribute-map="remaining.attributes">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -75,11 +75,12 @@
       <p>娱闻直击 · 转载内容仅保留新闻页面 · 页面编码 UTF-8</p>
     </footer>
   </div>
+  <script src="../i18n.js?v=20260807-i18n3"></script>
   <script>
     if (new URLSearchParams(window.location.search).has("lateReaction")) {
       document.querySelector("#endingLateReaction").hidden = false;
     }
   </script>
-  <script src="../pagination.js"></script>
+  <script src="../pagination.js?v=20260807-i18n3"></script>
 </body>
 </html>

@@ -13,6 +13,14 @@ const closeInstallationInvite = document.querySelector("#closeInstallationInvite
 const installationTimeButtons = document.querySelectorAll("[data-installation-time]");
 let installationInviteTimer;
 
+function pancakeText(key, fallback, replacements = {}) {
+  let value = window.gameI18n?.t(key, fallback) || fallback;
+  Object.entries(replacements).forEach(([name, replacement]) => {
+    value = value.replace(`{${name}}`, String(replacement));
+  });
+  return value;
+}
+
 function normalizeAddressPart(value) {
   return value.trim().replace(/\s+/g, "").replace(/[７]/g, "7").replace(/[８]/g, "8");
 }
@@ -63,13 +71,19 @@ addressQuery.addEventListener("submit", (event) => {
   event.preventDefault();
   const road = normalizeAddressPart(addressQuery.elements.road.value);
   const houseNumber = normalizeAddressPart(addressQuery.elements["house-number"].value);
+  const latinRoad = road.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  const frenchRoadMatched = window.gameI18n?.locale === "fr"
+    && ["ruecangsong7", "cangsong7"].includes(latinRoad);
 
-  if (road === "苍松7路" && ["78", "78号"].includes(houseNumber)) {
+  if ((road === "苍松7路" || frenchRoadMatched) && ["78", "78号"].includes(houseNumber)) {
     showQueryModal();
     return;
   }
 
-  window.alert("查询完成：该位置不存在本公司服务。什么也不会发生。");
+  window.alert(pancakeText(
+    "main19.notFoundAlert",
+    "查询完成：该位置不存在本公司服务。什么也不会发生。"
+  ));
 });
 
 confirmButtons.forEach((button) => button.addEventListener("click", loadSurveillance));
@@ -101,7 +115,7 @@ function getLocalInstallationDate(time) {
     installationDate.setDate(installationDate.getDate() + 1);
   }
 
-  return new Intl.DateTimeFormat("zh-CN", {
+  return new Intl.DateTimeFormat(window.gameI18n?.locale === "fr" ? "fr-FR" : "zh-CN", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -113,7 +127,11 @@ installationTimeButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const installationTime = button.dataset.installationTime;
     const installationDate = getLocalInstallationDate(installationTime);
-    window.alert(`已预约 ${installationDate} ${installationTime}。安装地点：你的卧室。`);
+    window.alert(pancakeText(
+      "main19.bookingAlert",
+      `已预约 ${installationDate} ${installationTime}。安装地点：你的卧室。`,
+      { date: installationDate, time: installationTime }
+    ));
     installationInvite.classList.remove("is-visible");
     installationInvite.setAttribute("aria-hidden", "true");
   });

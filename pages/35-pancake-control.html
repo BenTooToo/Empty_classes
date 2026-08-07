@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-i18n-bundles="yearbook-common,main-19">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>煎饼控制系统有限公司【官方网站】</title>
+  <title data-i18n="main19.title">煎饼控制系统有限公司【官方网站】</title>
   <link rel="stylesheet" href="../pancake-control.css">
 </head>
-<body>
+<body data-i18n-text-map="main19.text">
   <nav>
     <a href="#about">关于我们</a>
     <a href="#business">业务查询</a>
@@ -19,10 +19,10 @@
         <p class="fake-award">★ 初创企业 · 永久老字号 ★</p>
         <h1>让每一张煎饼<br>都值得被控制</h1>
         <p>本公司是从事煎饼制造、煎饼监控和煎饼风险消除的现代化公司。现在和本公司订货更能够提供额外果酱服务！。</p>
-        <button type="button" onclick="alert('煎饼无法购买煎饼服务')">立即购买煎饼</button>
+        <button type="button" onclick="alert(window.gameI18n?.t('main19.purchaseAlert', '煎饼无法购买煎饼服务') || '煎饼无法购买煎饼服务')">立即购买煎饼</button>
       </div>
       <figure class="image-slot hero-image">
-        <img src="../pics/pan1.webp" alt="黄油与糖浆煎饼产品图">
+        <img src="../pics/pan1.webp" alt="黄油与糖浆煎饼产品图" data-i18n-alt="main19.heroAlt">
       </figure>
     </section>
 
@@ -42,7 +42,7 @@
           </table>
         </div>
         <figure class="image-slot">
-          <img src="../pics/pan2.webp" alt="煎饼产品展示图">
+          <img src="../pics/pan2.webp" alt="煎饼产品展示图" data-i18n-alt="main19.productAlt">
         </figure>
       </div>
     </section>
@@ -64,8 +64,8 @@
       <h2>二、业务查询</h2>
       <p>请输入需要查询的位置。本系统只理解道路和房屋，不理解住户。</p>
       <form class="address-query" id="addressQuery">
-        <label>道路的名称 <input type="text" name="road" placeholder="例如：和平路" required></label>
-        <label>房屋的编号 <input type="text" name="house-number" placeholder="例如：17号" required></label>
+        <label>道路的名称 <input type="text" name="road" placeholder="例如：和平路" required data-i18n-placeholder="main19.roadPlaceholder"></label>
+        <label>房屋的编号 <input type="text" name="house-number" placeholder="例如：17号" required data-i18n-placeholder="main19.housePlaceholder"></label>
         <button type="submit">查询</button>
       </form>
       <div class="contact-box">注意：如果查询位置不存在本公司服务，则什么也不会发生。</div>
@@ -80,8 +80,8 @@
         <strong>加入煎饼控制系统有限公司，<br>你的业障就是我们的粮食。</strong>
       </div>
       <div class="jobs">
-        <div><b>煎饼观察员</b><span>要求：能看见圆形</span><button onclick="alert('该岗位已经被煎饼录用。')">投递</button></div>
-        <div><b>业障收银员</b><span>要求：不询问货币</span><button onclick="alert('该岗位已经被煎饼录用。')">投递</button></div>
+        <div><b>煎饼观察员</b><span>要求：能看见圆形</span><button onclick="alert(window.gameI18n?.t('main19.jobAlert', '该岗位已经被煎饼录用。') || '该岗位已经被煎饼录用。')">投递</button></div>
+        <div><b>业障收银员</b><span>要求：不询问货币</span><button onclick="alert(window.gameI18n?.t('main19.jobAlert', '该岗位已经被煎饼录用。') || '该岗位已经被煎饼录用。')">投递</button></div>
       </div>
     </section>
   </main>
@@ -100,7 +100,7 @@
       <div id="queryLoadingStep" hidden>
         <h2>监控服务正在工作</h2>
         <p>正在实时为你调取监控录像的</p>
-        <div class="loading-track" aria-label="监控录像加载进度">
+        <div class="loading-track" aria-label="监控录像加载进度" data-i18n-aria-label="main19.loadingLabel">
           <div class="loading-bar" id="surveillanceLoadingBar"></div>
         </div>
         <p class="loading-number" id="surveillanceLoadingNumber">0%</p>
@@ -109,7 +109,7 @@
       <div id="queryResultStep" hidden>
         <h2>实时监控录像</h2>
         <figure class="surveillance-placeholder">
-          <video id="officeSurveillanceVideo" controls autoplay loop playsinline preload="auto" aria-label="苍松7路78号实时监控录像">
+          <video id="officeSurveillanceVideo" controls autoplay loop playsinline preload="auto" aria-label="苍松7路78号实时监控录像" data-i18n-aria-label="main19.videoLabel">
             <source src="../vids/office_final.mp4" type="video/mp4">
             你的浏览器不支持视频播放。
           </video>
@@ -121,7 +121,7 @@
 
   <aside class="installation-invite" id="installationInvite" aria-hidden="true" aria-labelledby="installationInviteTitle">
     <div class="invite-sender">煎饼6号</div>
-    <button type="button" class="invite-close" id="closeInstallationInvite" aria-label="关闭安装预约">×</button>
+    <button type="button" class="invite-close" id="closeInstallationInvite" aria-label="关闭安装预约" data-i18n-aria-label="main19.closeInviteLabel">×</button>
     <h2 id="installationInviteTitle">煎饼6号邀请你预约三个摄像头的安装时间</h2>
     <p>安装地点：<strong>你的卧室</strong></p>
     <div class="invite-times">
@@ -130,8 +130,9 @@
     </div>
   </aside>
 
-  <script src="../pancake-control.js"></script>
+  <script src="../i18n.js?v=20260807-i18n2"></script>
+  <script src="../pancake-control.js?v=20260807-i18n2"></script>
 
-  <script src="../pagination.js"></script>
+  <script src="../pagination.js?v=20260807-i18n2"></script>
 </body>
 </html>

@@ -75,6 +75,7 @@ function finishTyping() {
 }
 
 function typeLine(text, after) {
+  text = window.endingI18n?.translate(text) || text;
   window.clearInterval(typingTimer);
   fullText = text;
   nextAction = after;
@@ -103,7 +104,7 @@ function showChoices(prompt, choices) {
   choices.forEach(({ label, action, className = "" }) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = label;
+    button.textContent = window.endingI18n?.translate(label) || label;
     button.className = className;
     button.addEventListener("click", (event) => { event.stopPropagation(); action(); });
     options.appendChild(button);
@@ -217,14 +218,17 @@ function finishChoice(wish, savesFriend) {
   storyText.textContent = "";
   try {
     if (localStorage.getItem("zhetang6_reduced_stimulation_v1") === "true") {
-      window.location.assign(savesFriend ? "36-ending-good.html" : `37-ending-desire.html?wish=${encodeURIComponent(wish)}`);
+      window.location.assign(window.endingI18n?.localHref(savesFriend ? "36-ending-good.html" : `37-ending-desire.html?wish=${encodeURIComponent(wish)}`) || (savesFriend ? "36-ending-good.html" : `37-ending-desire.html?wish=${encodeURIComponent(wish)}`));
       return;
     }
   } catch {
     // 本地存储不可用时保持普通转场。
   }
   document.body.classList.add("ending-fade-white");
-  window.setTimeout(() => window.location.assign(savesFriend ? "36-ending-good.html" : `37-ending-desire.html?wish=${encodeURIComponent(wish)}`), 1800);
+  window.setTimeout(() => {
+    const target = savesFriend ? "36-ending-good.html" : `37-ending-desire.html?wish=${encodeURIComponent(wish)}`;
+    window.location.assign(window.endingI18n?.localHref(target) || target);
+  }, 1800);
 }
 
 function advanceStory() {
@@ -240,4 +244,4 @@ document.addEventListener("keydown", (event) => {
   advanceStory();
 });
 
-playSequence(intro, askCompanion);
+window.gameI18n?.ready.then(() => playSequence(intro, askCompanion));

@@ -7,7 +7,9 @@ function isSoulReturnUnlocked() {
 }
 
 if (!isSoulReturnUnlocked()) {
-  window.location.replace('admin-monitor-dashboard.html');
+  const dashboardUrl = new URL('admin-monitor-dashboard.html', window.location.href);
+  if (window.gameI18n?.locale === 'fr') dashboardUrl.searchParams.set('lang', 'fr');
+  window.location.replace(dashboardUrl.href);
 }
 
 const canvas = document.querySelector('#soulDungeonCanvas');
@@ -33,6 +35,7 @@ const WIDTH = canvas.width;
 const HEIGHT = canvas.height;
 const FOV = Math.PI / 3;
 const keys = new Set();
+const soulUsesFrench = window.gameI18n?.locale === 'fr';
 
 const map = [
   '11111111111111',
@@ -66,11 +69,11 @@ const map = [
 
 const camera = { x: 6.7, y: 25.5, angle: -Math.PI / 2 };
 const portraits = [
-  { x:2.1, y:1.16, width:.86, letter:'O', name:'肖青', role:'体育委员', status:'灵魂完好', image:'../pics/broken-mirror-portrait.svg' },
-  { x:4.55, y:1.16, width:.86, letter:'H', name:'魏兆', role:'班长的朋友之一', status:'失去灵魂', image:'../pics/friend1.webp' },
-  { x:7, y:1.16, width:.86, letter:'X', name:'方砚', role:'班长的朋友之二', status:'失去灵魂', image:'../pics/friend2.webp' },
-  { x:9.45, y:1.16, width:.86, letter:'A', name:'林若萱', role:'美术委员', status:'失去灵魂', image:'../lin-ruoxuan.webp' },
-  { x:11.9, y:1.16, width:.86, letter:'S', name:'梁致远', role:'班长', status:'失去灵魂', image:'../pics/admin.webp' }
+  { x:2.1, y:1.16, width:.86, letter:'O', name:soulUsesFrench ? 'Xiao Qing' : '肖青', role:soulUsesFrench ? 'Délégué aux sports' : '体育委员', status:soulUsesFrench ? 'Âme intacte' : '灵魂完好', image:'../pics/broken-mirror-portrait.svg' },
+  { x:4.55, y:1.16, width:.86, letter:'H', name:soulUsesFrench ? 'Wei Zhao' : '魏兆', role:soulUsesFrench ? 'Premier ami du délégué' : '班长的朋友之一', status:soulUsesFrench ? 'Âme perdue' : '失去灵魂', image:'../pics/friend1.webp' },
+  { x:7, y:1.16, width:.86, letter:'X', name:soulUsesFrench ? 'Fang Yan' : '方砚', role:soulUsesFrench ? 'Deuxième ami du délégué' : '班长的朋友之二', status:soulUsesFrench ? 'Âme perdue' : '失去灵魂', image:'../pics/friend2.webp' },
+  { x:9.45, y:1.16, width:.86, letter:'A', name:soulUsesFrench ? 'Lin Ruoxuan' : '林若萱', role:soulUsesFrench ? 'Déléguée aux arts plastiques' : '美术委员', status:soulUsesFrench ? 'Âme perdue' : '失去灵魂', image:'../lin-ruoxuan.webp' },
+  { x:11.9, y:1.16, width:.86, letter:'S', name:soulUsesFrench ? 'Liang Zhiyuan' : '梁致远', role:soulUsesFrench ? 'Délégué de classe' : '班长', status:soulUsesFrench ? 'Âme perdue' : '失去灵魂', image:'../pics/admin.webp' }
 ];
 
 const correctPortraitSequence = 'SHXAO';
@@ -136,6 +139,7 @@ function buildMarkedPortrait(portrait) {
 function interactWithPortrait() {
   if (!nearbyPortrait || puzzleLocked) return;
   const portrait = nearbyPortrait;
+  if (portrait.lit) return;
   portrait.revealed = true;
   portrait.lit = true;
 

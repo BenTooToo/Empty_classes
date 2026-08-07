@@ -83,6 +83,7 @@ function finishTyping() {
 }
 
 function typeLine(text, after, automaticDelay = null) {
+  text = window.endingI18n?.translate(text) || text;
   window.clearInterval(typingTimer);
   window.clearTimeout(autoAdvanceTimer);
   fullText = text;
@@ -113,7 +114,7 @@ function showChoices(prompt, choices) {
   choices.forEach(({ label, action, className = "" }) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = label;
+    button.textContent = window.endingI18n?.translate(label) || label;
     button.className = className;
     button.addEventListener("click", (event) => {
       event.stopPropagation();
@@ -206,16 +207,16 @@ function playEndingAnimation() {
   } catch {
     // 本地存储不可用时保持普通结尾动画。
   }
-  ending.setAttribute("aria-label", "日后谈结束动画");
+  ending.setAttribute("aria-label", window.endingI18n?.translate("日后谈结束动画") || "日后谈结束动画");
   ending.innerHTML = `
-    <p class="afterstory-ending-producer">本2兔出品</p>
-    <p class="afterstory-ending-thanks">感谢游玩</p>
+    <p class="afterstory-ending-producer">${window.endingI18n?.translate("本2兔出品") || "本2兔出品"}</p>
+    <p class="afterstory-ending-thanks">${window.endingI18n?.translate("感谢游玩") || "感谢游玩"}</p>
   `;
   document.body.appendChild(ending);
   document.body.classList.add("afterstory-ending-active");
 
   window.setTimeout(() => {
-    window.location.assign("41-special-thanks.html");
+    window.location.assign(window.endingI18n?.localHref("41-special-thanks.html") || "41-special-thanks.html");
   }, 8400);
 }
 
@@ -239,4 +240,4 @@ document.addEventListener("keydown", (event) => {
   advanceStory();
 });
 
-playSequence(intro, showQuestionMenu);
+window.gameI18n?.ready.then(() => playSequence(intro, showQuestionMenu));

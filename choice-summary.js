@@ -70,6 +70,7 @@ function finishTyping() {
 }
 
 function typeLine(text, after, autoDelay = null) {
+  text = window.endingI18n?.translate(text) || text;
   window.clearInterval(typingTimer);
   window.clearTimeout(automaticTimer);
   storyText.classList.remove("summary-text-fade");
@@ -101,7 +102,7 @@ function showChoices(prompt, choices) {
   choices.forEach(({ label, action, className = "" }) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = label;
+    button.textContent = window.endingI18n?.translate(label) || label;
     button.className = className;
     button.addEventListener("click", (event) => {
       event.stopPropagation();
@@ -462,4 +463,4 @@ document.addEventListener("keyup", (event) => {
   pHoldTriggered = false;
 });
 
-startSummary();
+window.gameI18n?.ready.then(startSummary);

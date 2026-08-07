@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-i18n-bundles="yearbook-common,main-10">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>娱闻直击：知名画家林若萱成为植物人</title>
+  <title data-i18n="main10.title">娱闻直击：知名画家林若萱成为植物人</title>
   <link rel="stylesheet" href="../styles.css">
 </head>
-<body class="ent-news-page">
+<body class="ent-news-page" data-i18n-text-map="main10.text">
   <div class="ent-page">
     <header class="ent-header">
       <div class="ent-topbar">
@@ -20,7 +20,7 @@
         </div>
         <p class="ent-slogan" data-ent-original="明星动态 · 现场图片 · 独家线索">明星动态 · 现场图片 · 独家线索</p>
       </div>
-      <nav class="ent-nav" aria-label="娱乐新闻频道">
+      <nav class="ent-nav" aria-label="娱乐新闻频道" data-i18n-aria-label="main10.navLabel">
         <span>首页</span>
         <span>明星</span>
         <span>电影</span>
@@ -49,7 +49,7 @@
         <p class="ent-lede">多名现场目击者称，林若萱被医护人员从工作室附近送上救护车时，现场一度拉起警戒线，随后车辆驶离。</p>
 
         <figure class="ent-photo">
-          <img id="ambulancePhoto" src="../lin-ruoxuan-ambulance-cn-final.webp" alt="医护人员将林若萱送上救护车的现场照片" title="查看现场照片">
+          <img id="ambulancePhoto" src="../lin-ruoxuan-ambulance-cn-final.webp" alt="医护人员将林若萱送上救护车的现场照片" title="查看现场照片" data-i18n-alt="main10.photoAlt" data-i18n-title="main10.photoTitle">
           <figcaption data-ent-original="现场流出的照片显示，医护人员正将林若萱送上救护车。">现场流出的照片显示，医护人员正将林若萱送上救护车。</figcaption>
         </figure>
 
@@ -59,7 +59,7 @@
         </div>
       </article>
 
-      <aside class="ent-sidebar" aria-label="娱乐新闻侧栏">
+      <aside class="ent-sidebar" aria-label="娱乐新闻侧栏" data-i18n-aria-label="main10.sidebarLabel">
         <section class="ent-side-box">
           <h2>24小时热榜</h2>
           <ol class="ent-rank">          
@@ -76,6 +76,7 @@
       <p>娱闻直击 · 转载内容仅保留新闻页面 · 页面编码 UTF-8</p>
     </footer>
   </div>
+  <script src="../i18n.js?v=20260807-i18n2"></script>
   <script>
     const ambulancePhoto = document.querySelector("#ambulancePhoto");
     const comaCause = document.querySelector("#comaCause");
@@ -85,16 +86,32 @@
     const entTopbarItems = document.querySelectorAll(".ent-topbar span");
     const rankItems = document.querySelectorAll(".ent-rank p");
     let ambulanceSequenceStarted = false;
-    const garblePools = [
-      "縺繧譁螟蜿逕荳譛髯蠖隕邱莨譌豁ｻ",
-      "薙守判後九舌励％蜈蜷蠕螟繝励ゃ",
-      "ｫｯｪｩ＞＜→≠√∴∵※〓・",
-      "0123456789abcdef"
-    ];
+    const garblePools = window.gameI18n?.locale === "fr"
+      ? [
+        "err0rarchivescorruptionmemoire",
+        "mensongepresencepeinturesalut",
+        "!?><->!=#%&@*~",
+        "0123456789abcdef"
+      ]
+      : [
+        "縺繧譁螟蜿逕荳譛髯蠖隕邱莨譌豁ｻ",
+        "薙守判後九舌励％蜈蜷蠕螟繝励ゃ",
+        "ｫｯｪｩ＞＜→≠√∴∵※〓・",
+        "0123456789abcdef"
+      ];
+
+    function entText(key, fallback) {
+      return window.gameI18n?.t(key, fallback) || fallback;
+    }
+
+    function translatedEntOriginal(source) {
+      const textMap = window.gameI18n?.get("main10.text", {}) || {};
+      return textMap[source] || source;
+    }
 
     function restoreEntText() {
       document.querySelectorAll("[data-ent-original]").forEach((node) => {
-        node.textContent = node.dataset.entOriginal;
+        node.textContent = translatedEntOriginal(node.dataset.entOriginal);
       });
     }
 
@@ -130,17 +147,20 @@
       }
       if (!reducedStimulation) document.body.classList.add("ent-red-alert");
       rankItems.forEach((item) => {
-        item.textContent = "救命！！！";
+        item.textContent = entText("main10.help", "救命！！！");
       });
-      document.querySelector(".ent-photo figcaption").textContent = "现场流出的照片显示，医护人员正将林若萱送上救赎车。";
+      document.querySelector(".ent-photo figcaption").textContent = entText(
+        "main10.changedCaption",
+        "现场流出的照片显示，医护人员正将林若萱送上救赎车。"
+      );
 
       window.setTimeout(() => {
         document.body.classList.add("ent-site-shift");
         entNetwork.textContent = "ZT6 CLASS ARCHIVE";
-        entLogo.textContent = "譁螟繝中同窗录";
-        entSlogan.textContent = "只读镜像 · 资料恢复 · 错误重载";
+        entLogo.textContent = entText("main10.shiftLogo", "譁螟繝中同窗录");
+        entSlogan.textContent = entText("main10.shiftSlogan", "只读镜像 · 资料恢复 · 错误重载");
         entTopbarItems[0].textContent = "2016-07-09 22:41";
-        entTopbarItems[1].textContent = "虚伪 · 你在 · 现场";
+        entTopbarItems[1].textContent = entText("main10.shiftTopbar", "虚伪 · 你在 · 现场");
       }, 520);
 
       window.setTimeout(() => {
@@ -149,7 +169,7 @@
         ambulancePhoto.src = "../lin-ruoxuan-ambulance-cn-final.webp";
         ambulancePhoto.classList.add("is-locked");
         ambulancePhoto.removeAttribute("title");
-        comaCause.textContent = "縺薙％縺ｫ蜿守判縺後≠繧九→縺ｯ髯舌ｉ縺ｪ縺";
+        comaCause.textContent = entText("main10.garbledCause", "縺薙％縺ｫ蜿守判縺後≠繧九→縺ｯ髯舌ｉ縺ｪ縺");
         comaCause.classList.add("garbled-cause");
         window.setInterval(() => {
           comaCause.textContent += generateGarbledChunk();
@@ -157,6 +177,6 @@
       }, 1600);
     });
   </script>
-  <script src="../pagination.js"></script>
+  <script src="../pagination.js?v=20260807-i18n2"></script>
 </body>
 </html>

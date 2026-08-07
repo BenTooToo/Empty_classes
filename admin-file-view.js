@@ -39,7 +39,7 @@ const fileRecords = {
           <p class="diary-red-fragment diary-cipher-noise">林媛是谁林媛是谁林媛是谁<span class="cipher-scrap scrap-flower">窗下的花朵</span>林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁</p>
           <p class="diary-red-fragment diary-cipher-noise">林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁<span class="cipher-scrap scrap-star">教室里的星星</span>林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁</p>
           <p class="diary-red-fragment diary-cipher-noise">林媛是谁<span class="cipher-scrap scrap-life">逝去的生命</span>林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁<span class="cipher-scrap scrap-tyrant">冷血的暴君</span>林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁林媛是谁</p>
-          <span class="cipher-count-clue" aria-label="有几个"><span class="cipher-count-have">有</span><span class="cipher-count-how">几</span><span class="cipher-count-many">个</span></span>
+          <span class="cipher-count-clue" aria-label="有几个" data-i18n-aria-label="main0616.countLabel"><span class="cipher-count-have">有</span><span class="cipher-count-how">几</span><span class="cipher-count-many">个</span></span>
         </div>
       </article>
     `
@@ -57,7 +57,7 @@ const fileRecords = {
   "monitor-chat": {
     title: "信息委员聊天记录",
     html: `
-      <figure class="chat-screenshot" aria-label="班长与信息委员的聊天记录">
+      <figure class="chat-screenshot" aria-label="班长与信息委员的聊天记录" data-i18n-aria-label="main0616.chatLabel">
         <figcaption>恢复文件：monitor_info_chat_20201026.log</figcaption>
         <div class="chat-window">
           <div class="chat-titlebar">
@@ -367,3 +367,24 @@ if (!role || !record || !role.files.includes(fileId)) {
     }
   }
 }
+
+window.gameI18n?.ready.then(() => {
+  if (!role || !record || !role.files.includes(fileId)) {
+    title.textContent = window.gameI18n.t("main0616.unreadable", "无法读取文件");
+    content.innerHTML = `<p>${window.gameI18n.t(
+      "main0616.notFound",
+      "文件不存在，或当前账号没有访问权限。"
+    )}</p>`;
+    return;
+  }
+
+  const roleTitles = window.gameI18n.get("main0616.roles", {});
+  const recordTitles = window.gameI18n.get("main0616.records", {});
+  const localizedRoleTitle = roleTitles[role.title] || role.title;
+  const localizedRecordTitle = recordTitles[record.title] || record.title;
+  document.title = `${localizedRecordTitle} - ${localizedRoleTitle}`;
+  kicker.textContent = `${localizedRoleTitle} / READ ONLY`;
+  title.textContent = localizedRecordTitle;
+  window.gameI18n.translateDocument(content);
+  window.gameI18n.preserveLocaleInLinks(content);
+});

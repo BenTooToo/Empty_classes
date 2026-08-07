@@ -95,12 +95,43 @@
     root.querySelectorAll("[data-i18n-text-map]").forEach((container) => {
       const textMap = get(container.dataset.i18nTextMap, {});
       if (!textMap || typeof textMap !== "object") return;
-      container.querySelectorAll("*").forEach((element) => {
-        if (element.children.length) return;
-        const source = element.textContent.trim();
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+      textNodes.forEach((node) => {
+        if (node.parentElement?.closest("script, style, template")) return;
+        const source = node.nodeValue.trim();
+        const leadingSpace = node.nodeValue.match(/^\s*/)?.[0] || "";
+        const trailingSpace = node.nodeValue.match(/\s*$/)?.[0] || "";
         if (typeof textMap[source] === "string") {
-          element.textContent = textMap[source];
+          node.nodeValue = `${leadingSpace}${textMap[source]}${trailingSpace}`;
+          return;
         }
+        let translated = source;
+        Object.entries(textMap)
+          .filter(([needle, replacement]) => needle.length >= 2
+            && typeof replacement === "string"
+            && translated.includes(needle))
+          .sort(([left], [right]) => right.length - left.length)
+          .forEach(([needle, replacement]) => {
+            translated = translated.split(needle).join(replacement);
+          });
+        if (translated !== source) {
+          node.nodeValue = `${leadingSpace}${translated}${trailingSpace}`;
+        }
+      });
+    });
+    root.querySelectorAll("[data-i18n-attribute-map]").forEach((container) => {
+      const attributeMap = get(container.dataset.i18nAttributeMap, {});
+      if (!attributeMap || typeof attributeMap !== "object") return;
+      const elements = [container, ...container.querySelectorAll("*")];
+      elements.forEach((element) => {
+        ["aria-label", "placeholder", "alt", "title"].forEach((attribute) => {
+          const source = element.getAttribute?.(attribute);
+          if (source && typeof attributeMap[source] === "string") {
+            element.setAttribute(attribute, attributeMap[source]);
+          }
+        });
       });
     });
   }
@@ -137,7 +168,10 @@
           await loadFileBundle(bundle);
           Object.assign(messages, window.EMPTY_CLASSES_FILE_TRANSLATIONS || {});
         } else {
-          const response = await fetch(new URL(`locales/${locale}/${bundle}.json`, scriptUrl));
+          const response = await fetch(
+            new URL(`locales/${locale}/${bundle}.json`, scriptUrl),
+            { cache: "no-store" }
+          );
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
           Object.assign(messages, await response.json());
         }

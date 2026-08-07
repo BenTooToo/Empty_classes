@@ -73,12 +73,12 @@
     "截图": {
       "title": "Capture d’écran",
       "type": "Photo",
-      "keys": ["Zhang Yuhang", "Yuhang", "Antoine Lefèvre", "Antoine Lefevre"]
+      "keys": ["Zhang Yuhang", "Yuhang"]
     },
     "林若萱": {
       "title": "Lin Ruoxuan",
       "type": "Encyclopédie de la Boîte noire",
-      "keys": ["Lin Ruoxuan", "Ruoxuan", "Élise Martin", "Elise Martin"]
+      "keys": ["Lin Ruoxuan", "Ruoxuan"]
     },
     "本2兔": {
       "title": "Ben2tu",
@@ -91,19 +91,19 @@
       "keys": ["hachage", "fonction de hachage", "hash", "valeur de hachage", "chiffrement par hachage"]
     },
     "煎饼控制系统有限公司官方网站": {
-      "title": "Site officiel de Jianbing Control Systems Co., Ltd.",
+      "title": "Site officiel de Pancake Control Systems",
       "type": "Site officiel",
-      "keys": ["Jianbing", "système de contrôle Jianbing", "contrôle des crêpes", "système de contrôle des crêpes"]
+      "keys": ["pancake", "pancakes", "Pancake Control Systems", "système de contrôle des pancakes", "contrôle des pancakes", "crêpe", "crêpes", "contrôle des crêpes", "système de contrôle des crêpes"]
     },
     "突发": {
       "title": "Dernière minute",
       "type": "Actualités",
-      "keys": ["Lin Ruoxuan", "Ruoxuan", "Élise Martin", "Elise Martin"]
+      "keys": ["Lin Ruoxuan", "Ruoxuan"]
     },
     "班长和我的密码": {
       "title": "Le mot de passe du délégué et le mien",
       "type": "Journal",
-      "keys": ["Xu Zhixia", "Zhixia", "Camille Laurent", "Camille"]
+      "keys": ["Xu Zhixia", "Zhixia"]
     },
     "悬案：学校网站惊现幽灵少女": {
       "title": "Affaire non résolue : une jeune fille fantôme apparaît sur le site de l’école",

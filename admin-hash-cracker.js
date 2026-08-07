@@ -29,6 +29,14 @@ const reducedStimulation = (() => {
   catch { return false; }
 })();
 
+function hashText(key, fallback, replacements = {}) {
+  let value = window.gameI18n?.t(key, fallback) || fallback;
+  Object.entries(replacements).forEach(([name, replacement]) => {
+    value = value.replace(`{${name}}`, String(replacement));
+  });
+  return value;
+}
+
 function loadLockProgramState() {
   try {
     return window.localStorage.getItem(lockProgramStorageKey) === "true";
@@ -76,7 +84,11 @@ function countIncorrectPinDigits(attempt) {
 }
 
 function getPinErrorMessage(incorrectCount) {
-  return `当前还有 ${incorrectCount} 位数字不正确`;
+  return hashText(
+    "main18.incorrect",
+    `当前还有 ${incorrectCount} 位数字不正确`,
+    { count: incorrectCount }
+  );
 }
 
 function showPinError(incorrectCount) {
@@ -90,7 +102,11 @@ function showPinError(incorrectCount) {
 
 function lockPasswordConsole(incorrectCount) {
   consoleLocked = true;
-  lockoutHint.textContent = `本次密码还有 ${incorrectCount} 位数字不正确。`;
+  lockoutHint.textContent = hashText(
+    "main18.lockoutIncorrect",
+    `本次密码还有 ${incorrectCount} 位数字不正确。`,
+    { count: incorrectCount }
+  );
   unlockPanel.hidden = true;
   loadingPanel.hidden = true;
   toolPanel.hidden = true;
@@ -283,16 +299,23 @@ dateForm.addEventListener("submit", (event) => {
   const inputValue = dateInput.value;
 
   if (!/^\d{8}$/.test(inputValue)) {
-    hashOutput.textContent = "请输入八位数字";
+    hashOutput.textContent = hashText("main18.enterEightDigits", "请输入八位数字");
     return;
   }
 
   if (inputValue === diaryDatePassword) {
-    hashOutput.textContent = `用户名 qui**** 的密码为: ${fixedPassword}`;
+    hashOutput.textContent = hashText(
+      "main18.passwordResult",
+      `用户名 qui**** 的密码为: ${fixedPassword}`,
+      { password: fixedPassword }
+    );
     return;
   }
 
-  hashOutput.textContent = "这个日期并没有被记录在库，请重新尝试\n格式 年月日";
+  hashOutput.textContent = hashText(
+    "main18.dateMissing",
+    "这个日期并没有被记录在库，请重新尝试\n格式 年月日"
+  );
 });
 
 if (lockProgramDisabled) {
