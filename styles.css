@@ -2,6 +2,14 @@
   box-sizing: border-box;
 }
 
+@font-face {
+  font-family: "Caveat Local";
+  src: url("fonts/Caveat-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 /* 赫伊希尔委员会主页 */
 :root { --committee-light-x: -300px; --committee-light-y: -300px; }
 .committee-dark-page { margin:0; min-height:100vh; color:#a9a69d; background:#050505; font-family:SimSun,"Times New Roman",serif; }
@@ -2674,6 +2682,15 @@ body.photo-lightbox-open {
   letter-spacing: 0.12em;
 }
 
+html[lang="fr"] .diary-paper-page,
+html[lang="fr"] .role-diary-paper,
+html[lang="fr"] .role-diary-paper .truth-revealed,
+html[lang="fr"] .role-diary-paper .diary-cipher-clue,
+html[lang="fr"] .role-diary-paper .cipher-scrap,
+html[lang="fr"] .role-diary-paper .cipher-count-clue {
+  font-family: "Caveat Local", "Segoe Print", cursive;
+}
+
 .truth-revealed a {
   color: #d6aa42;
   text-decoration-line: underline;
@@ -4879,6 +4896,10 @@ body.opening-active {
 .baike-timeline strong {
   color: #1e65c1;
   font-weight: 700;
+}
+
+.baike-timeline.baike-timeline-plain strong {
+  color: #161d29;
 }
 
 .baike-reference {

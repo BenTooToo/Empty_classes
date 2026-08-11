@@ -63,7 +63,7 @@
   setSiteIcon();
 
   const totalMainPages = 34;
-  const totalExtraPages = 6;
+  const totalExtraPages = 7;
   const mainPages = {
     "school.html": 1,
     "03-photo-submit-notice.html": 2,
@@ -110,7 +110,8 @@
     "27-ben2tu-profile.html": 3,
     "30-hash-function-intro.html": 4,
     "32-heysir-committee.html": 5,
-    "38-heixiang-forum-intro.html": 6
+    "38-heixiang-forum-intro.html": 6,
+    "46-damao-profile.html": 7
   };
 
   let pageNumber = mainPages[fileName];

@@ -6,7 +6,7 @@ window.EMPTY_CLASSES_FILE_TRANSLATIONS = Object.assign(
   "page05.sportsAlt": "Photo de groupe de la rencontre sportive d’automne",
   "page05.sportsCaption": "Rencontre sportive d’automne 2014 : notre délégué aux sports a manqué la victoire de peu !",
   "page05.springAlt": "Photo de groupe de la sortie de printemps",
-  "page05.springCaption": "Photo de la sortie de printemps 2015 ; Da Mao a lui aussi posé avec nous.",
+  "page05.springCaption": "Photo de la sortie de printemps 2015 ; 大毛 a lui aussi posé avec nous.",
   "page05.classroomAlt": "Photo de classe prise avant la remise des diplômes",
   "page05.classroomCaption": "La salle de classe avant la remise des diplômes en 2016. Vous me manquez tous.",
   "page05.streetAlt": "Rue aperçue depuis la fenêtre",
@@ -17,4 +17,3 @@ window.EMPTY_CLASSES_FILE_TRANSLATIONS = Object.assign(
   "page05.computerCaption": "L’endroit préféré de tout le monde"
 }
 );
-

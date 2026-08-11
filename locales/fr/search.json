@@ -35,7 +35,7 @@
     "班级相册": {
       "title": "Album de classe",
       "type": "Album photo",
-      "keys": ["album", "album de classe", "album photo", "sortie du printemps 2015", "photo au bord du lac", "photo de groupe"]
+      "keys": ["album", "album de classe", "album photo", "sortie du printemps 2015", "photo au bord du lac", "photo de groupe", "2015_sortie-printemps"]
     },
     "折棠市": {
       "title": "Ville de Zhetang",
@@ -84,6 +84,11 @@
       "title": "Ben2tu",
       "type": "Encyclopédie de la Boîte noire",
       "keys": ["Ben2tu", "Bentootoo", "Bilibili"]
+    },
+    "大毛": {
+      "title": "Damao",
+      "type": "Encyclopédie de la Boîte noire",
+      "keys": ["Damao", "damao", "Da Mao", "chien", "nom de chien"]
     },
     "哈希函数": {
       "title": "Fonction de hachage",

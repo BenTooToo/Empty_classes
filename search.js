@@ -6,7 +6,7 @@ const searchRecords = [
     title: "黑箱同城论坛",
     type: "黑箱百科",
     href: "pages/38-heixiang-forum-intro.html",
-    keys: ["黑箱", "黑箱同城", "黑箱同城论坛"],
+    keys: ["黑箱", "黑箱同城", "黑箱同城论坛","论坛"],
     text: "全球最知名的论坛网站，以都市传说、奇闻轶事闻名，不少故事至今仍有网友讨论。"
   },
   {
@@ -95,6 +95,12 @@ const searchRecords = [
     type: "黑箱百科",
     href: "pages/27-ben2tu-profile.html",
     keys: ["本2兔", "本二兔", "ben2tu", "bilibili"]
+  },
+  {
+    title: "大毛",
+    type: "黑箱百科",
+    href: "pages/46-damao-profile.html",
+    keys: ["大毛", "狗", "狗名"]
   },
   {
     title: "哈希函数",

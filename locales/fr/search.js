@@ -66,7 +66,8 @@ window.EMPTY_CLASSES_FILE_TRANSLATIONS = Object.assign(
         "album photo",
         "sortie du printemps 2015",
         "photo au bord du lac",
-        "photo de groupe"
+        "photo de groupe",
+        "2015_sortie-printemps"
       ]
     },
     "折棠市": {
@@ -155,6 +156,17 @@ window.EMPTY_CLASSES_FILE_TRANSLATIONS = Object.assign(
         "Ben2tu",
         "Bentootoo",
         "Bilibili"
+      ]
+    },
+    "大毛": {
+      "title": "Damao",
+      "type": "Encyclopédie de la Boîte noire",
+      "keys": [
+        "Damao",
+        "damao",
+        "Da Mao",
+        "chien",
+        "nom de chien"
       ]
     },
     "哈希函数": {
@@ -255,4 +267,3 @@ window.EMPTY_CLASSES_FILE_TRANSLATIONS = Object.assign(
   }
 }
 );
-
