@@ -46,11 +46,11 @@
           <span>综合报道</span>
         </div>
 
-        <p class="ent-lede">近日，折棠市第六中学的班级网站出现一名身份不明的女学生。网站照片和校内记录均显示她名叫林媛，但包括同学、教师和家长在内，没有人承认认识这名学生。</p>
+        <p class="ent-lede" data-linyuan-display="corrupt">近日，折棠市第六中学的班级网站出现一名身份不明的女学生。网站照片和校内记录均显示她名叫林媛，但包括同学、教师和家长在内，没有人承认认识这名学生。</p>
 
         <figure class="ent-photo ent-roster-photo">
           <img src="../ghost-girl-official-roster-crop.webp" alt="折棠市第六中学官方学生名单部分截图" data-i18n-alt="main11.rosterAlt">
-          <figcaption>学校官方名单部分截图。为了保护学生隐私，除林媛以外的姓名均已使用黑色长方形遮挡；班级职务栏予以保留。</figcaption>
+          <figcaption data-linyuan-display="corrupt">学校官方名单部分截图。为了保护学生隐私，除林媛以外的姓名均已使用黑色长方形遮挡；班级职务栏予以保留。</figcaption>
         </figure>
 
         <figure class="ent-photo ent-id-evidence">
@@ -65,8 +65,8 @@
         </figure>
 
         <div class="ent-copy">
-          <p>据网友提供的网页截图，折棠市第六中学一处班级纪念网站中，陆续出现了多张所谓“幽灵少女”的照片。照片中出现的女学生被标注为林媛，网站内还能检索到她的姓名、班级以及家长信息。</p>
-          <p>然而记者联系到档案中登记的家长后，对方表示家中从未有过名叫林媛的孩子，并认为相关网页内容属于恶作剧。多名同班学生也表示，对照片中的女孩没有任何印象。</p>
+          <p data-linyuan-display="emphasis">据网友提供的网页截图，折棠市第六中学一处班级纪念网站中，陆续出现了多张所谓“幽灵少女”的照片。照片中出现的女学生被标注为林媛，网站内还能检索到她的姓名、班级以及家长信息。</p>
+          <p data-linyuan-display="corrupt">然而记者联系到档案中登记的家长后，对方表示家中从未有过名叫林媛的孩子，并认为相关网页内容属于恶作剧。多名同班学生也表示，对照片中的女孩没有任何印象。</p>
           <p>校方随后回应称，本次事件系班级体育委员擅自修改网站资料所致，学校已经给予处分。校方希望相关学生好自为之，不要继续传播不实信息，以免影响班级和学校名誉。</p>
         </div>
       </article>
@@ -89,6 +89,41 @@
     </footer>
   </div>
   <script src="../i18n.js?v=20260807-i18n2"></script>
+  <script>
+    (() => {
+      const decorateNames = () => {
+        document.querySelectorAll("[data-linyuan-display]").forEach((container) => {
+          const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+          const textNodes = [];
+          while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+          textNodes.forEach((node) => {
+            const match = /林媛|Lin Yuan/.exec(node.nodeValue);
+            if (!match) return;
+
+            const replacement = document.createElement(
+              container.dataset.linyuanDisplay === "emphasis" ? "strong" : "span"
+            );
+            replacement.className = container.dataset.linyuanDisplay === "emphasis"
+              ? "linyuan-emphasis"
+              : "linyuan-corrupt";
+            replacement.textContent = match[0];
+
+            if (container.dataset.linyuanDisplay === "corrupt") {
+              replacement.dataset.corruption = "鏋楀獩";
+              replacement.setAttribute("aria-label", match[0]);
+            }
+
+            const after = node.splitText(match.index);
+            after.nodeValue = after.nodeValue.slice(match[0].length);
+            after.parentNode.insertBefore(replacement, after);
+          });
+        });
+      };
+
+      Promise.resolve(window.gameI18n?.ready).then(decorateNames);
+    })();
+  </script>
   <script>
     (() => {
       const cards = document.querySelectorAll("[data-eye-redaction]");

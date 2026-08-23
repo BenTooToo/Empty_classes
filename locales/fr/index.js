@@ -44,6 +44,6 @@ window.EMPTY_CLASSES_FILE_TRANSLATIONS = Object.assign(
     "forum.system.pinned": "Ce sujet a été épinglé d’après votre historique de navigation.",
     "forum.system.abnormalTime": "HEURE ANORMALE",
     "forum.system.lateNightWarning": "D’après les statistiques, jouer à un jeu d’horreur sans dormir peut provoquer une mort subite. Ben2tu vous conseille de revenir après une bonne nuit de sommeil pour profiter pleinement du jeu.",
-    "forum.footer": "Boîte noire locale · Page mise en cache depuis l’index public des sujets · Session actuelle : guest_xiaoyun"
+    "forum.footer": "Boîte noire locale · Page mise en cache depuis l’index public des sujets"
   }
 );

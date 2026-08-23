@@ -43,8 +43,8 @@ const searchRecords = [
     title: "折棠市",
     type: "黑箱百科",
     href: "pages/06-zhetang-six-intro.html",
-    keys: ["折棠","折棠市","折棠6中"],
-    text: "折棠市位于河南省，常住人口约41,860人。这座被称为“梦想之乡”的小城已出现两位300万元彩票中奖者。"
+    keys: ["折棠","折棠市","折棠6中","折棠市第六中学","梦想之乡"],
+    text: "折棠市位于河南省，是一座生活节奏较慢的内陆小城。"
   },
   {
     title: "管理员登录",
@@ -82,13 +82,13 @@ const searchRecords = [
     title: "截图",
     type: "照片",
     href: "pages/28-zhang-yuhang-call-record.html",
-    keys: ["张宇航"]
+    keys: ["张宇航","admin","admin07","admin-07"]
   },
   {
     title: "林若萱",
     type: "黑箱百科",
     href: "pages/24-lin-ruoxuan-profile.html",
-    keys: ["林若萱"]
+    keys: ["林若萱","青年艺术家联合展会","艺术家","河南省十大优秀青年","优秀青年"]
   },
   {
     title: "本2兔",

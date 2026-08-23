@@ -590,6 +590,38 @@ h1 {
   text-overflow: ellipsis;
 }
 
+.site-status-bar .admin-entry-link,
+.site-status-bar .admin-entry-link:visited {
+  flex: 0 0 auto;
+  height: 24px;
+  margin-left: 12px;
+  padding: 0 14px;
+  border: 1px solid #65130f;
+  background: #9e241b;
+  box-shadow:
+    0 0 0 1px #c04a3e,
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 5px rgba(39, 5, 3, 0.45);
+  color: #fff7cf;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-shadow: 1px 1px 0 #4d100d;
+}
+
+.site-status-bar .admin-entry-link:hover {
+  background: #c33a29;
+  color: #ffffff;
+  box-shadow:
+    0 0 0 1px #db6658,
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 6px rgba(39, 5, 3, 0.55);
+}
+
+.site-status-bar .admin-entry-link:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
 .ticker {
   height: 28px;
   padding: 4px 0;
@@ -4528,6 +4560,33 @@ body.opening-active {
   padding: 0;
 }
 
+.linyuan-emphasis {
+  font-weight: 800;
+}
+
+.linyuan-corrupt {
+  position: relative;
+  display: inline-block;
+  color: transparent;
+  white-space: nowrap;
+}
+
+.linyuan-corrupt::after {
+  content: attr(data-corruption);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  color: #171717;
+  font-family: "Courier New", SimSun, monospace;
+  font-weight: 800;
+  letter-spacing: -0.12em;
+  white-space: nowrap;
+  text-shadow: 1px 0 rgba(196, 0, 22, 0.35), -1px 0 rgba(0, 72, 120, 0.3);
+  transform: translateX(-50%) scaleX(0.55) skewX(-5deg);
+  transform-origin: center;
+  pointer-events: none;
+}
+
 .ent-sidebar {
   min-width: 0;
 }
@@ -5557,6 +5616,12 @@ video {
     scrollbar-width: thin;
   }
   .old-nav a { min-height: 38px; padding: 0 14px; white-space: nowrap; }
+  .site-status-bar .admin-entry-link,
+  .site-status-bar .admin-entry-link:visited {
+    height: 32px;
+    min-height: 32px;
+    margin-left: 10px;
+  }
   .layout { gap: 7px; padding: 7px; }
   .panel { margin-bottom: 7px; }
   .photo-lightbox { padding: 10px; }
