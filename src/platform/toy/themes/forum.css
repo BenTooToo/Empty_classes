@@ -1,0 +1,112 @@
+/* 黑箱同城论坛。改自原版 styles.css 的 .forum-* 规则，改成手机单栏。 */
+.vb-page.theme-forum {
+  max-width: none;
+  min-height: 100%;
+  padding: 0;
+  background: linear-gradient(#e7edf2 0, #c9d5df 180px, #d6d1bc 181px), #d6d1bc;
+  color: #1d2630;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.theme-forum h1, .theme-forum h2, .theme-forum p { margin-top: 0; }
+
+.theme-forum .forum-shell {
+  max-width: 1060px;
+  margin: 0 auto;
+  border-bottom: 1px solid #6d7f8f;
+  background: #f4f6f7;
+}
+.theme-forum .forum-header { border-bottom: 2px solid #2e4c67; background: #edf2f5; }
+.theme-forum .forum-brand {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  padding: 12px 14px;
+  background:
+    repeating-linear-gradient(90deg, rgba(64, 95, 119, .08), rgba(64, 95, 119, .08) 1px, transparent 1px, transparent 20px),
+    linear-gradient(90deg, #edf3f6, #f9f6df);
+}
+.theme-forum .forum-brand h1 { margin: 0; color: #233c55; font-size: 26px; line-height: 1.2; }
+
+.theme-forum .forum-layout { display: flex; flex-direction: column; gap: 8px; padding: 8px; }
+
+.theme-forum .forum-box { border: 1px solid #a5b1ba; background: #fff; }
+.theme-forum .forum-box h2 {
+  margin: 0;
+  padding: 5px 9px;
+  border-bottom: 1px solid #a5b1ba;
+  background: #d8e1e7;
+  color: #263f57;
+  font-size: 14px;
+}
+.theme-forum .forum-box dl {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.theme-forum .forum-box dt,
+.theme-forum .forum-box dd { margin: 0; padding: 3px 0; border-bottom: 1px dotted #cbd5dc; }
+.theme-forum .forum-box dt { color: #617080; }
+
+.theme-forum .thread-titlebar { border: 1px solid #758a9c; background: #fffbed; }
+.theme-forum .thread-titlebar p {
+  margin: 0;
+  padding: 5px 9px;
+  border-bottom: 1px solid #d4c58e;
+  color: #6d654f;
+  font-size: 12px;
+}
+.theme-forum .thread-titlebar h2 { margin: 0; padding: 10px; color: #7c1f1f; font-size: 20px; line-height: 1.35; }
+
+/* 楼层：桌面版左右两栏，手机改成上下，用户信息变成一条横栏 */
+.theme-forum .forum-post { margin-top: 8px; border: 1px solid #a5b1ba; background: #fff; }
+.theme-forum .post-user {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid #a5b1ba;
+  background: #e6edf2;
+}
+.theme-forum .post-user strong { color: #263f57; font-size: 14px; }
+.theme-forum .post-user span { color: #617080; font-size: 12px; }
+.theme-forum .post-body { padding: 8px 10px 2px; }
+.theme-forum .post-body time { display: block; margin-bottom: 6px; color: #758390; font-size: 12px; }
+.theme-forum .post-body p { margin: 0 0 9px; }
+
+.theme-forum .highlight-post { border-color: #8b211c; box-shadow: 0 0 0 2px #f1db9c inset; }
+.theme-forum .highlight-post .post-user { background: #f6eac4; }
+
+.theme-forum .link-line { margin: 0 0 10px; padding-top: 2px; }
+.theme-forum .thread-link {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 8px 12px;
+  border: 1px solid #7c1f1f;
+  background: #8d2c20;
+  color: #fff8df;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.theme-forum .thread-link:active { background: #24486f; }
+
+.theme-forum .quiet-post { opacity: .82; }
+.theme-forum .quiet-post .post-body { color: #6e2a25; font-family: "Courier New", "Songti SC", monospace; }
+
+.theme-forum .forum-footer {
+  padding: 8px 10px;
+  border-top: 1px solid #a5b1ba;
+  background: #d8e1e7;
+  color: #617080;
+  font-size: 12px;
+}
+.theme-forum .footer-meta { display: flex; justify-content: space-between; gap: 10px; margin: 0; }
+.theme-forum .page-index-note { color: #8a8069; font-family: "Courier New", monospace; font-size: 11px; white-space: nowrap; }
+.theme-forum .b-link { color: #003f86; }
+
+/* 法语：先用拉丁字体，避免中文字体把 ’ « » 渲染成全角 */
+:lang(fr) .vb-page.theme-forum { font-family: -apple-system, "Segoe UI", Roboto, Arial, "Microsoft YaHei", sans-serif; }

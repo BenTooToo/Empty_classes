@@ -1,0 +1,371 @@
+/* 折棠6中同窗录。改自原版 styles.css，改成手机单栏。 */
+.vb-page.theme-yearbook {
+  max-width: none;
+  min-height: 100%;
+  padding: 0;
+  background: #d8d2bd url("data:image/gif;base64,R0lGODlhBAAEAIAAAP///9nY2CH5BAAAAAAALAAAAAAEAAQAAAIFhI+pWAA7") repeat;
+  color: #2e2a22;
+  font-family: SimSun, "Songti SC", "Noto Serif CJK SC", "Times New Roman", serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.theme-yearbook h1, .theme-yearbook h2, .theme-yearbook h3, .theme-yearbook p { margin-top: 0; }
+.theme-yearbook .b-link, .theme-yearbook .b-a { color: #003f86; text-decoration: underline; cursor: pointer; }
+
+.theme-yearbook .page-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  border-bottom: 1px solid #7d735f;
+  background: #f3efd9;
+}
+.theme-yearbook .zhetang-home { background: rgba(243, 239, 217, .92); }
+
+/* 页头 */
+.theme-yearbook .site-header { border-bottom: 2px solid #7c1f1f; background: #efe5be; }
+.theme-yearbook .header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 12px 12px;
+  background:
+    linear-gradient(90deg, rgba(124, 31, 31, .18), rgba(239, 229, 190, 0) 60%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .32), rgba(255, 255, 255, .32) 1px, transparent 1px, transparent 26px);
+}
+.theme-yearbook .site-title h1 {
+  margin: 0 0 4px;
+  color: #213b63;
+  font-family: SimHei, "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 26px;
+  line-height: 1.25;
+}
+.theme-yearbook .site-title h1 .b-link { color: inherit; text-decoration: none; }
+.theme-yearbook .title-flower-grass {
+  display: block;
+  width: min(240px, 70%);
+  height: auto;
+  max-height: 70px;
+  margin: 0 0 -4px;
+  object-fit: contain;
+  object-position: left bottom;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 5px rgba(45, 22, 18, .24));
+}
+
+/* 检索框 */
+.theme-yearbook .site-search { position: relative; padding: 10px; border: 1px solid #8b7d5b; background: #fff9d9; }
+.theme-yearbook .site-search label { display: block; margin-bottom: 5px; color: #7c1f1f; font-weight: 700; }
+.theme-yearbook .search-row { display: flex; gap: 6px; }
+.theme-yearbook .search-row input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 5px 8px;
+  border: 1px solid #6f654d;
+  border-radius: 0;
+  background: #fffef4;
+  color: #2e2a22;
+  font-family: inherit;
+  font-size: 16px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.theme-yearbook .search-row button {
+  flex: none;
+  width: 72px;
+  height: 38px;
+  border: 1px solid #5c241d;
+  background: #8d2c20;
+  color: #fff8df;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.theme-yearbook .input-history-menu {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  z-index: 5;
+  border: 1px solid #6f654d;
+  background: #fffef4;
+  box-shadow: 2px 3px 0 rgba(60, 49, 30, .2);
+}
+.theme-yearbook .input-history-menu[hidden] { display: none; }
+.theme-yearbook .input-history-item {
+  display: block;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-bottom: 1px dotted #c9bd94;
+  background: transparent;
+  color: #2e2a22;
+  font-family: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* 状态栏和管理员入口 */
+.theme-yearbook .site-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 4px 10px;
+  border-top: 1px solid #a08f67;
+  border-bottom: 1px solid #a08f67;
+  background: #24486f;
+  box-shadow: inset 0 1px 0 #6f8bad, inset 0 -1px 0 #17314e;
+  color: #fff8df;
+  font-size: 12px;
+}
+.theme-yearbook .site-status-bar span { flex: 1; min-width: 0; }
+.theme-yearbook .admin-entry-link {
+  flex: none;
+  padding: 4px 10px;
+  border: 1px solid #65130f;
+  background: #9e241b;
+  box-shadow: 0 0 0 1px #c04a3e, inset 0 1px 0 rgba(255, 255, 255, .22), 0 2px 5px rgba(39, 5, 3, .45);
+  color: #fff7cf;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-decoration: none;
+  text-shadow: 1px 1px 0 #4d100d;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* 滚动公告（原版用 marquee） */
+.theme-yearbook .ticker {
+  overflow: hidden;
+  padding: 4px 0;
+  border-top: 1px solid #fff5c7;
+  border-bottom: 1px solid #a08f67;
+  background: #fff8d1;
+  color: #5c241d;
+  white-space: nowrap;
+}
+.theme-yearbook .ticker-text {
+  display: inline-block;
+  margin: 0;
+  padding-left: 100%;
+  animation: yb-ticker 28s linear infinite;
+}
+@keyframes yb-ticker { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .theme-yearbook .ticker { white-space: normal; }
+  .theme-yearbook .ticker-text { padding: 0 10px; animation: none; }
+}
+
+/* 主体 */
+.theme-yearbook .layout { display: flex; flex-direction: column; gap: 10px; padding: 10px; }
+.theme-yearbook .panel { border: 1px solid #9a8e6d; background: #fffbed; }
+.theme-yearbook .panel h2 {
+  margin: 0;
+  padding: 5px 8px;
+  border-bottom: 1px solid #9a8e6d;
+  background: #d8c994;
+  color: #4f1a16;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.theme-yearbook .panel h3 { margin: 6px 8px 2px; color: #213b63; font-size: 14px; }
+.theme-yearbook .panel p { margin-bottom: 0; padding: 0 8px 8px; }
+.theme-yearbook .compact { font-size: 13px; }
+.theme-yearbook .notice p { font-size: 15px; }
+.theme-yearbook .stamp { margin: 8px 8px 4px; padding: 0 !important; color: #7c1f1f; font-weight: 700; }
+.theme-yearbook .new-player-objective {
+  margin: 8px 8px 8px;
+  padding: 10px 12px !important;
+  border-left: 4px solid #8d2c20;
+  background: #fff4b8;
+  color: #572018;
+  line-height: 1.8;
+}
+.theme-yearbook .new-player-objective strong {
+  display: block;
+  margin-top: 4px;
+  color: #9e1f16;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: #b33a28;
+  text-decoration-thickness: 3px;
+  text-underline-offset: .25em;
+}
+.theme-yearbook .section-title-row { border-bottom: 1px solid #9a8e6d; background: #d8c994; }
+.theme-yearbook .section-title-row h2 { border-bottom: 0; }
+
+/* 照片墙：手机上两列，第三张单独一行 */
+.theme-yearbook .photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 8px; }
+.theme-yearbook .photo-slot { border: 1px solid #c3b98e; background: #f7f0cf; }
+.theme-yearbook .photo-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  margin: 6px;
+  border: 1px solid #91845f;
+  background: #e5debd;
+  overflow: hidden;
+}
+.theme-yearbook .photo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.theme-yearbook .missing-photo { border-style: dashed; color: #756a50; font-size: 13px; }
+.theme-yearbook .photo-slot h3 { font-size: 13px; }
+.theme-yearbook .photo-slot p { color: #5f5849; font-size: 12px; }
+.theme-yearbook .is-zoomable { cursor: zoom-in; }
+
+/* 留言簿 */
+.theme-yearbook .guestbook-strip { display: flex; flex-direction: column; gap: 10px; }
+.theme-yearbook .guestbook-compose-body {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 6px;
+  padding: 8px;
+}
+.theme-yearbook .guestbook-compose label { padding-top: 6px; color: #665d4a; }
+.theme-yearbook .guestbook-compose input,
+.theme-yearbook .guestbook-compose textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #91845f;
+  border-radius: 0;
+  background: #fffef4;
+  color: #2e2a22;
+  font-family: inherit;
+  font-size: 16px;
+}
+.theme-yearbook .guestbook-compose input { height: 34px; padding: 3px 6px; }
+.theme-yearbook .guestbook-compose textarea { grid-column: 1 / -1; min-height: 90px; padding: 6px; resize: vertical; }
+.theme-yearbook .guestbook-compose button {
+  grid-column: 1 / -1;
+  height: 36px;
+  border: 1px solid #5c241d;
+  background: #8d2c20;
+  color: #fff8df;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.theme-yearbook .message-list { padding: 8px; }
+.theme-yearbook .message { padding: 0 0 8px; border-bottom: 1px dotted #b9ad84; }
+.theme-yearbook .message + .message { margin-top: 8px; }
+.theme-yearbook .message-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 6px; padding-bottom: 3px; }
+.theme-yearbook .message p { padding: 0; margin: 0; }
+.theme-yearbook .message-id { color: #6d654f; font-family: "Courier New", monospace; font-size: 12px; }
+.theme-yearbook .message-role { color: #7c1f1f; font-size: 11px; font-weight: 700; }
+.theme-yearbook .message time { margin-left: auto; color: #6d654f; font-size: 12px; }
+.theme-yearbook .message.muted { color: #5c241d; }
+
+.theme-yearbook .guestbook-toast {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 76px);
+  left: 50%;
+  z-index: 30;
+  width: min(260px, 80vw);
+  border: 2px solid #17314e;
+  background: #fffbed;
+  color: #2e2a22;
+  box-shadow: 4px 4px 0 rgba(33, 59, 99, .28);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -8px);
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+.theme-yearbook .guestbook-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+.theme-yearbook .guestbook-toast-title {
+  padding: 4px 8px;
+  border-bottom: 1px solid #11283f;
+  background: #24486f;
+  color: #fff8df;
+  font-size: 13px;
+  font-weight: 700;
+}
+.theme-yearbook .guestbook-toast p { margin: 0; padding: 10px 12px; font-size: 14px; text-align: center; }
+
+/* 检索结果弹窗 */
+.theme-yearbook .search-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: calc(env(safe-area-inset-top) + 64px) 10px 24px;
+  background: rgba(45, 39, 28, .36);
+}
+.theme-yearbook .search-modal.is-open { display: flex; }
+.theme-yearbook .modal-window {
+  width: 620px;
+  max-width: 100%;
+  border: 2px solid #17314e;
+  background: #fffbed;
+  box-shadow: 6px 6px 0 rgba(33, 59, 99, .32);
+}
+.theme-yearbook .modal-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  border-bottom: 1px solid #11283f;
+  background: #24486f;
+  color: #fff;
+}
+.theme-yearbook .modal-titlebar h2 { margin: 0; padding: 5px 9px; font-size: 15px; line-height: 1.4; }
+.theme-yearbook .modal-titlebar button {
+  width: 36px;
+  height: 32px;
+  margin-right: 2px;
+  border: 1px solid #9fb3c9;
+  background: #e6dfbd;
+  color: #4f1a16;
+  font-family: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.theme-yearbook .modal-body { min-height: 150px; max-height: 62vh; overflow: auto; padding: 10px; }
+.theme-yearbook .empty-result { margin: 0; color: #6d654f; }
+.theme-yearbook .result-summary { margin: 0; color: #6d654f; font-size: 13px; }
+.theme-yearbook .result-list { margin: 6px 0 0; padding: 0; list-style: none; }
+.theme-yearbook .result-list li { padding: 8px 0; border-bottom: 1px dotted #b9ad84; }
+.theme-yearbook .result-list a,
+.theme-yearbook .result-list .search-result-title { display: block; margin-bottom: 2px; font-weight: 700; word-break: break-all; }
+.theme-yearbook .result-list a { color: #003f86; text-decoration: underline; cursor: pointer; }
+.theme-yearbook .result-list span { color: #6d654f; font-size: 12px; word-break: break-all; }
+.theme-yearbook .result-list p { margin: 0; padding: 2px 0 0; color: #3d382d; font-size: 13px; word-break: break-all; }
+.theme-yearbook .search-result-clue-image {
+  display: block;
+  width: 54px;
+  height: 54px;
+  margin: 13px 0 10px 8px;
+  border: 1px solid #94865f;
+  box-shadow: 2px 3px 0 rgba(60, 49, 30, .2);
+  object-fit: cover;
+}
+.theme-yearbook .search-result-clue-image.is-rotated { transform: rotate(90deg); }
+
+/* 页脚 */
+.theme-yearbook .site-footer {
+  padding: 10px;
+  border-top: 1px solid #9a8e6d;
+  background: #e0d2a3;
+  color: #5f5849;
+  text-align: center;
+  font-size: 12px;
+}
+.theme-yearbook .site-footer p { margin: 0; padding: 1px 0; }
+.theme-yearbook .footer-meta { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; }
+.theme-yearbook .page-index-note { color: #8a8069; font-family: "Courier New", monospace; font-size: 11px; white-space: nowrap; }
+
+/* 法语：先用拉丁字体，避免中文字体把 ’ « » 渲染成全角 */
+:lang(fr) .vb-page.theme-yearbook { font-family: "Times New Roman", Georgia, "Songti SC", SimSun, serif; }
+:lang(fr) .theme-yearbook .site-title h1 { font-family: Arial, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+
+/* 文章页（公告等） */
+.theme-yearbook .article-layout { padding: 10px; }
+.theme-yearbook .article-panel { max-width: 760px; margin: 0 auto; }
+.theme-yearbook .article-photo { margin: 10px 8px; padding: 8px; border: 1px solid #c3b98e; background: #f7f0cf; }
+.theme-yearbook .article-photo img { display: block; width: 100%; max-height: 380px; object-fit: cover; border: 1px solid #91845f; }
+.theme-yearbook .article-photo figcaption { margin-top: 6px; color: #6d654f; font-size: 12px; text-align: center; }
+.theme-yearbook .article-copy { padding: 0 8px 12px; font-size: 15px; }
+.theme-yearbook .article-copy p { margin-bottom: 10px; padding: 0; }
+.theme-yearbook .signature { margin-top: 18px; text-align: right; }

@@ -1,0 +1,83 @@
+/* 原版页面在虚拟浏览器里的手机适配。放在原版样式之后加载，用于覆盖。 */
+.vb-view { position: relative; }
+.vb-page.theme-legacy { max-width: none; padding: 0; min-height: 100%; }
+.vb-legacy { position: relative; min-height: var(--vb-vh, 100%); margin: 0; }
+
+/* 原版固定在页面角落的页码 */
+.vb-legacy .page-index-note-fixed { bottom: calc(env(safe-area-inset-bottom) + 64px); }
+
+/* 视频播放（原版的录像下载链接） */
+.vb-media {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, .9);
+}
+.vb-media video, .vb-media img { max-width: 100%; max-height: 86%; background: #000; }
+.vb-media-close {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 12px);
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #666;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---------- 灵魂小游戏：竖屏可玩，我的世界式操作 ---------- */
+.vb-legacy.soul-game-page { position: absolute; inset: 0; min-height: 0; overflow: hidden; }
+.vb-legacy.soul-game-page .soul-game,
+.vb-legacy.soul-game-page .soul-3d-stage { height: 100%; min-height: 0; }
+.vb-legacy.soul-game-page .soul-3d-stage { touch-action: none; user-select: none; -webkit-user-select: none; }
+.vb-legacy.soul-game-page .soul-3d-stage canvas { min-height: 0; }
+.vb-legacy .soul-landscape-gate { display: none !important; }
+.vb-legacy .soul-touch-hint {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  z-index: 6;
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid #5b4d2c;
+  background: #0b0b08d9;
+  color: #cdbd8c;
+  font: 13px "Microsoft YaHei", "PingFang SC", sans-serif;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: opacity .3s;
+}
+.vb-legacy .soul-touch-hint.dismissed { opacity: 0; }
+@media (pointer: fine) { .vb-legacy .soul-touch-hint { display: none; } }
+@media (pointer: coarse) {
+  .vb-legacy .soul-touch-controls { display: flex !important; }
+  .vb-legacy .soul-touch-controls button { width: 58px; height: 58px; }
+  .vb-legacy .soul-touch-move { grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(2, 58px); }
+  .vb-legacy .soul-touch-controls .soul-touch-interact { width: 76px; height: 76px; border-radius: 50%; font-size: 15px; }
+}
+/* 竖屏：画面 16:9 居中，下方留给操作键 */
+@media (orientation: portrait) {
+  .vb-legacy.soul-game-page .soul-3d-stage canvas {
+    position: absolute;
+    top: 38%;
+    left: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    transform: translateY(-50%);
+    object-fit: contain;
+  }
+  .vb-legacy.soul-game-page .soul-crosshair { top: 38%; }
+  .vb-legacy.soul-game-page .soul-nearby-record { top: 12px; right: 12px; bottom: auto; }
+}
+.vb-legacy.soul-game-page .page-index-note-fixed { top: 12px; left: 12px; right: auto; bottom: auto; }

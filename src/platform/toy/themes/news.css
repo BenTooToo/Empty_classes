@@ -1,0 +1,168 @@
+/* 娱闻直击（娱乐新闻）。改自原版 .ent-* 规则，改成手机单栏。 */
+.vb-page.theme-news {
+  max-width: none;
+  min-height: 100%;
+  padding: 0;
+  background: #f0f2f5;
+  color: #242424;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+}
+:lang(fr) .vb-page.theme-news { font-family: -apple-system, "Segoe UI", Roboto, Arial, "Microsoft YaHei", sans-serif; }
+.theme-news h1, .theme-news h2, .theme-news p { margin-top: 0; }
+
+.theme-news .ent-page { max-width: 1180px; margin: 0 auto; background: #fff; }
+.theme-news .ent-header { border-top: 4px solid #c40016; background: #fff; }
+.theme-news .ent-topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 14px;
+  border-bottom: 1px solid #e3e5e8;
+  color: #777;
+  font-size: 12px;
+}
+.theme-news .ent-brand-row { display: flex; flex-direction: column; gap: 4px; padding: 14px 14px 12px; }
+.theme-news .ent-network {
+  margin: 0 0 4px;
+  color: #9a9a9a;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.theme-news .ent-logo { color: #c40016; font-family: SimHei, "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 30px; font-weight: 800; line-height: 1; }
+.theme-news .ent-slogan { margin: 0; color: #777; font-size: 13px; }
+.theme-news .ent-nav {
+  display: flex;
+  overflow-x: auto;
+  background: #1f1f1f;
+  color: #fff;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.theme-news .ent-nav span {
+  flex: none;
+  padding: 0 14px;
+  border-right: 1px solid rgba(255, 255, 255, .18);
+  font-size: 14px;
+  line-height: 40px;
+}
+
+.theme-news .ent-breaking {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #ececec;
+  background: #fff7f7;
+}
+.theme-news .ent-breaking span {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 24px;
+  padding: 0 4px;
+  background: #c40016;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.theme-news .ent-breaking strong { color: #333; font-size: 14px; line-height: 1.5; }
+
+.theme-news .ent-layout { display: flex; flex-direction: column; gap: 24px; padding: 18px 14px 26px; }
+.theme-news .ent-channel { margin: 0 0 6px; color: #c40016; font-size: 15px; font-weight: 700; }
+.theme-news .ent-article h1 { margin: 0 0 12px; color: #1e1e1e; font-size: 25px; font-weight: 800; line-height: 1.32; }
+.theme-news .ent-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 9px 0 12px;
+  border-top: 1px solid #ececec;
+  border-bottom: 1px solid #ececec;
+  color: #777;
+  font-size: 13px;
+}
+.theme-news .ent-lede {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border-left: 4px solid #c40016;
+  background: #f7f7f7;
+  color: #4b4b4b;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.theme-news .ent-photo { margin: 18px 0 14px; border-bottom: 1px solid #e6e6e6; }
+.theme-news .ent-photo img { display: block; width: 100%; max-height: 420px; object-fit: cover; background: #ddd; }
+.theme-news .ent-photo figcaption { padding: 8px 0 10px; color: #777; font-size: 13px; line-height: 1.5; }
+.theme-news .ent-copy { font-size: 17px; line-height: 1.95; }
+.theme-news .ent-copy p { margin: 0 0 16px; }
+
+.theme-news .ent-side-box { border-top: 3px solid #1f1f1f; background: #fafafa; }
+.theme-news .ent-side-box h2 { margin: 0; padding: 9px 12px; border-bottom: 1px solid #e5e5e5; color: #1f1f1f; font-size: 17px; line-height: 1.3; }
+.theme-news .ent-rank { padding: 4px 12px 8px; }
+.theme-news .ent-rank-item {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e7e7e7;
+}
+.theme-news .ent-rank-item:last-child { border-bottom: 0; }
+.theme-news .ent-rank-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: #c40016;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+.theme-news .ent-rank-item p { margin: 0; color: #333; font-size: 14px; line-height: 1.5; }
+
+.theme-news .ent-footer {
+  padding: 16px 14px;
+  border-top: 1px solid #e5e5e5;
+  background: #f7f7f7;
+  color: #777;
+  text-align: center;
+  font-size: 12px;
+}
+.theme-news .ent-footer p { margin: 0; }
+
+/* 结局卡片 */
+.theme-news .ending-minus-one-card {
+  margin-top: 30px;
+  padding: 24px 18px;
+  border-top: 6px solid #a90000;
+  background: #171717;
+  color: #fff;
+  text-align: center;
+}
+.theme-news .ending-minus-one-card p { margin: 0 0 8px; color: #db4545; font-size: 13px; font-weight: 800; letter-spacing: .2em; }
+.theme-news .ending-minus-one-card h2 { margin: 0 0 20px; font-size: 24px; line-height: 1.35; }
+.theme-news .ending-minus-one-card .b-a {
+  display: inline-block;
+  padding: 11px 22px;
+  border: 1px solid #fff;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-decoration: none;
+  cursor: pointer;
+}
+.theme-news .ending-minus-one-card .b-a:active { background: #fff; color: #111; }
+.theme-news .ending-late-reaction {
+  margin: 24px 0 0;
+  color: #b00000;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.7;
+  text-align: center;
+}

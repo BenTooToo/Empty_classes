@@ -1,0 +1,109 @@
+/* 全屏剧情（开场介绍）。改自原版 .opening-intro / .ending-choice-* 规则。 */
+.vb-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  transition: background 1.6s ease, color 1.25s ease, opacity .25s ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+:lang(fr) .vb-scene { font-family: -apple-system, "Segoe UI", Roboto, Arial, "Microsoft YaHei", sans-serif; }
+.vb-scene.fade-white { background: #fff; color: #fff; }
+.vb-scene.fade-red { background: #870000; color: #870000; }
+.vb-scene.is-closing { opacity: 0; }
+.reduced-stimulation .vb-scene.fade-white,
+.reduced-stimulation .vb-scene.fade-red { background: #000; color: #fff; transition: none; }
+
+.scene-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: calc(env(safe-area-inset-top) + 8vh) 18px calc(env(safe-area-inset-bottom) + 8vh);
+  box-sizing: border-box;
+}
+
+.scene-text {
+  width: 100%;
+  min-height: 3em;
+  margin: 0;
+  color: inherit;
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: .09em;
+  line-height: 2;
+  text-align: center;
+  white-space: pre-wrap;
+  text-shadow: 0 0 18px rgba(255, 255, 255, .12);
+  animation: scene-text-in 420ms ease both;
+}
+.scene-text strong,
+.scene-options strong {
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .22em;
+}
+.scene-text.is-day-title,
+.scene-text.is-cinematic { opacity: 0; animation: none; }
+.scene-text.is-day-title { transition: opacity 1.2s ease; }
+.scene-text.is-cinematic { transition: opacity .85s ease; }
+.scene-text.is-day-title.is-visible,
+.scene-text.is-cinematic.is-visible { opacity: 1; }
+.scene-text.is-locked { opacity: 1; animation: none; transition: opacity 1.2s ease; }
+.scene-text.is-locked.is-fading { opacity: 0; }
+
+.scene-options {
+  width: min(580px, 100%);
+  max-height: 62vh;
+  margin-top: 24px;
+  padding: 4px 8px;
+  overflow-y: auto;
+  animation: scene-options-in 380ms ease both;
+}
+.scene-options[hidden] { display: none; }
+.scene-options.is-urgent { animation: none; }
+.scene-options button {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 0 0 12px;
+  padding: 12px 22px;
+  border: 1px solid #555;
+  background: #000;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: .12em;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+.scene-options button:active,
+.scene-options button:focus-visible { border-color: #fff; background: #090909; outline: none; transform: translateX(3px); }
+.scene-options button:disabled { cursor: default; opacity: .55; }
+.scene-options button.is-auto-selected { border-color: #fff; background: #191919; opacity: 1; transform: translateX(3px); }
+
+.scene-hint {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom) + 26px);
+  margin: 0;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: .22em;
+  opacity: .42;
+  animation: scene-hint-pulse 2.4s ease-in-out infinite;
+}
+.scene-hint[hidden] { display: none; }
+
+@keyframes scene-text-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes scene-options-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes scene-hint-pulse { 0%, 100% { opacity: .3; } 50% { opacity: .62; } }
