@@ -48,7 +48,6 @@ tools/
   check_migration.py 核对迁移是否完整：python tools/check_migration.py <原版目录>
     main.js        入口
 assets/            图片、视频等，打包时原样复制，用相对路径 assets/xxx 引用
-home/              Toy 个人主页（另一个独立的 Toy，见下面「Toy 个人主页」）
 build.py           打包成 dist/
 ```
 
@@ -82,7 +81,7 @@ SDK 没有"一键关注"接口：只能读"是否已关注"，再跳到作者的
 |---|---|---|
 | 关注 | 黑箱百科「本2兔」词条，头像下方 | 显示真实粉丝数；点按钮跳 B站空间；回来后自动变成"已关注" |
 | 关注者留言 | 同一词条正文末尾 | 已关注才出现，纯附加内容。文字在 `data/toy-config.js` 的 `followNote` |
-| 个人主页 | 「本2兔」词条信息栏、作者的话 | 跳到 `home/` 那个 Toy；`homeToyId` 没填时退回 B站空间 |
+| 个人主页 | 「本2兔」词条信息栏、作者的话 | 跳到个人主页那个 Toy（toy-home 仓库）；`homeToyId` 没填时退回 B站空间 |
 | 分享 | 作者的话、结局1 页、好结局帖子 | 只在 B站 App 里显示（网页端 SDK 不支持分享） |
 | 云存档 | 玩家看不到；面板底部有一行状态 | 剧情标记、收藏、备忘录、停留页面同步到云端，换设备可接着玩 |
 
@@ -93,19 +92,18 @@ SDK 没有"一键关注"接口：只能读"是否已关注"，再跳到作者的
 云存档的调用额度是全体玩家共享的，`cloud.js` 的节奏：启动时读一次；进度变化后攒 20 秒再写，两次写入
 至少隔 30 秒；切到后台时补写；遇到限流（`307044`）指数退避。不要改成每次点击都写。
 
-## Toy 个人主页（home/）
+## Toy 个人主页
 
-`home/` 是另一个独立的 Toy：像素风的作品架，列出我做的全部 Toy。它不需要打包，直接上传整个 `home` 文件夹。
+个人主页是另一个独立的 Toy（像素风的作品架，列出我做的全部 Toy），在单独的仓库
+[BenTooToo/toy-home](https://github.com/BenTooToo/toy-home) 里，加新作品、改样式都在那边。
 
-- 加新作品：改 `home/index.html` 里的 `TOYS` 数组，封面（4:3 小像素图）放进 `home/assets/`。
-- 各 Toy 之间用 `toy.navigate({ type: 'toy', id })` 互相跳转，`id` 是发布后平台分配的 toy id（`toy mylist --json` 能查到）。
-
+各 Toy 之间用 `toy.navigate({ type: 'toy', id })` 互相跳转，`id` 是发布后平台分配的 toy id（`toy mylist --json` 能查到）。
 所以第一次发布有个先后顺序：
 
 1. 先发布游戏和主页（这时两边的 id 都还是空的：主页上按钮显示"即将上架"，游戏里"个人主页"暂时跳 B站空间）。
 2. `toy mylist --json` 查到两个 toy id。
-3. 游戏的 id 填进 `home/index.html` 的 `TOYS[0].id`；主页的 id 填进 `src/data/toy-config.js` 的 `homeToyId`。
-4. `python build.py` 后分别更新两个 Toy。
+3. 游戏的 id 填进 toy-home 仓库 `index.html` 的 `TOYS[0].id`；主页的 id 填进本仓库 `src/data/toy-config.js` 的 `homeToyId`。
+4. 本仓库 `python build.py` 后，分别更新两个 Toy。
 
 ## 写页面
 

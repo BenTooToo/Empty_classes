@@ -3,7 +3,7 @@ var VBToyConfig = {
   // 作者的 B站 mid（空间地址 space.bilibili.com/<mid> 里的数字）。"关注"会跳到这个空间。
   authorMid: '224155770',
 
-  // Toy 个人主页（home/ 目录那个 Toy）的 toy id。
+  // Toy 个人主页（BenTooToo/toy-home 仓库那个 Toy）的 toy id。
   // 主页第一次发布后，用 `toy mylist --json` 查到它的 id 填在这里，再重新打包、更新本游戏。
   // 留空时，"个人主页"的链接会改为跳到 B站空间。
   homeToyId: '',
