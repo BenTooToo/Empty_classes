@@ -23,6 +23,7 @@ src/
     scripts.js     原版脚本（后台、哈希破解器、监控台、灵魂小游戏、各结局流程等）
   data/            游戏内容，微信端原样复用
     urls.js        所有假网址（改域名只改这里）
+    toy-config.js  B站 Toy 相关配置：作者 mid、个人主页的 toy id、关注者留言
     legacy-links.js 原版文件名 → 新网址、原版页码、原版存档键的别名
     pages/         各站点页面：forum.js（黑箱同城）、yearbook.js（同窗录）、news.js（娱闻直击）
     scenes/        全屏剧情的剧情图：opening.js（开场介绍）
@@ -34,6 +35,10 @@ src/
     style.css      外壳样式
     themes/        页面皮肤，沿用原版 class 名：forum.css、yearbook.css
     storage.js     localStorage 适配
+    sdk.js         B站 Toy JS SDK 的封装（不在 Toy 环境时安静降级）
+    cloud.js       云存档（进度同步到 Toy 云存储）
+    features.js    平台功能在游戏里的位置：关注、个人主页、分享、关注者留言
+    features.css   上面这些东西的样式
     view.js        DOM 渲染
     scene.js       全屏剧情播放器
     legacy.js      原版页面运行环境（跳转、存档、计时器、监听都接到虚拟浏览器上）
@@ -43,6 +48,7 @@ tools/
   check_migration.py 核对迁移是否完整：python tools/check_migration.py <原版目录>
     main.js        入口
 assets/            图片、视频等，打包时原样复制，用相对路径 assets/xxx 引用
+home/              Toy 个人主页（另一个独立的 Toy，见下面「Toy 个人主页」）
 build.py           打包成 dist/
 ```
 
@@ -66,6 +72,40 @@ python build.py
 - slug 发布后不能改，第一次发布前定好。
 - 封面 4:3 横图（约 1200×900），本地文件；图标单独准备。
 - 如果以后用 Toy 云存储：只在关键节点写入，批量读写，不轮询，遇到 `307044` 退避重试。
+
+## 接入的 Toy 平台功能
+
+SDK 在 `shell.html` 里用 `<script>` 加载成 `window.toy`，所有调用都经过 `platform/toy/sdk.js`。
+SDK 没有"一键关注"接口：只能读"是否已关注"，再跳到作者的 B站空间让玩家自己点。
+
+| 功能 | 在游戏里的位置 | 说明 |
+|---|---|---|
+| 关注 | 黑箱百科「本2兔」词条，头像下方 | 显示真实粉丝数；点按钮跳 B站空间；回来后自动变成"已关注" |
+| 关注者留言 | 同一词条正文末尾 | 已关注才出现，纯附加内容。文字在 `data/toy-config.js` 的 `followNote` |
+| 个人主页 | 「本2兔」词条信息栏、作者的话 | 跳到 `home/` 那个 Toy；`homeToyId` 没填时退回 B站空间 |
+| 分享 | 作者的话、结局1 页、好结局帖子 | 只在 B站 App 里显示（网页端 SDK 不支持分享） |
+| 云存档 | 玩家看不到；面板底部有一行状态 | 剧情标记、收藏、备忘录、停留页面同步到云端，换设备可接着玩 |
+
+页面里用 `toy:space` / `toy:home` / `toy:share` 这种链接表示平台动作，由 `legacy.js` 交给 `features.js` 处理。
+站外链接一律不打开（平台禁止跳转站外，也禁止爱发电等第三方收款），`tools/import_legacy.py` 导入时会把
+作者的话里的站外链接换掉，发现还有别的站外链接会直接报错。
+
+云存档的调用额度是全体玩家共享的，`cloud.js` 的节奏：启动时读一次；进度变化后攒 20 秒再写，两次写入
+至少隔 30 秒；切到后台时补写；遇到限流（`307044`）指数退避。不要改成每次点击都写。
+
+## Toy 个人主页（home/）
+
+`home/` 是另一个独立的 Toy：像素风的作品架，列出我做的全部 Toy。它不需要打包，直接上传整个 `home` 文件夹。
+
+- 加新作品：改 `home/index.html` 里的 `TOYS` 数组，封面（4:3 小像素图）放进 `home/assets/`。
+- 各 Toy 之间用 `toy.navigate({ type: 'toy', id })` 互相跳转，`id` 是发布后平台分配的 toy id（`toy mylist --json` 能查到）。
+
+所以第一次发布有个先后顺序：
+
+1. 先发布游戏和主页（这时两边的 id 都还是空的：主页上按钮显示"即将上架"，游戏里"个人主页"暂时跳 B站空间）。
+2. `toy mylist --json` 查到两个 toy id。
+3. 游戏的 id 填进 `home/index.html` 的 `TOYS[0].id`；主页的 id 填进 `src/data/toy-config.js` 的 `homeToyId`。
+4. `python build.py` 后分别更新两个 Toy。
 
 ## 写页面
 
