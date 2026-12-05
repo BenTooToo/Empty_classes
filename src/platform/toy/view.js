@@ -46,6 +46,8 @@ var VBView = (function () {
     try { return decodeURIComponent(url); } catch (e) { return url; }
   }
 
+  var CLOUD_TEXT = { synced: 'cloudSynced', pending: 'cloudPending', limited: 'cloudLimited', newer: 'cloudNewer' };
+
   function mount(root, browser, opts) {
     var storage = opts.storage;
     var components = opts.components || {};
@@ -397,7 +399,8 @@ var VBView = (function () {
           if (typeof fn === 'function') {
             fn(customBox, b, {
               browser: browser, lang: lang, L: L, el: el, inline: inline, renderBlocks: renderBlocks,
-              onLeave: function (h) { leaveHandlers.push(h); }
+              onLeave: function (h) { leaveHandlers.push(h); },
+              toast: showToast
             });
           }
           else customBox.appendChild(el('span', 'b-missing', '[' + b.name + ']'));
@@ -551,8 +554,12 @@ var VBView = (function () {
       sheetList.scrollTop = scroll;
 
       sheetFoot.textContent = '';
-      sheetFoot.hidden = languages.length < 2;   // 只有一种语言时不显示切换
+      // 云存档状态（只在 B站 Toy 里登录后才有）
+      var cloudKey = typeof VBCloud !== 'undefined' ? CLOUD_TEXT[VBCloud.getState()] : null;
+      sheetFoot.hidden = languages.length < 2 && !cloudKey;   // 只有一种语言时不显示切换
       if (sheetFoot.hidden) return;
+      if (cloudKey) sheetFoot.appendChild(el('span', 'vb-cloud', T(cloudKey)));
+      if (languages.length < 2) return;
       var label = el('label', 'vb-lang');
       label.appendChild(el('span', null, T('language')));
       var select = el('select', 'vb-select');
@@ -717,6 +724,7 @@ var VBView = (function () {
 
     renderChrome();
     browser.subscribe(render);
+    if (typeof VBCloud !== 'undefined') VBCloud.onState(function () { renderSheet(); });
   }
 
   return { mount: mount };

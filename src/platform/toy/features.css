@@ -1,0 +1,64 @@
+/* B站 Toy 平台功能（关注、分享、关注者留言）加进原版页面后的样式。沿用各页面自己的配色。 */
+
+/* 黑箱百科「本2兔」词条：头像下方的关注按钮 */
+.vb-legacy .toy-follow {
+  padding: 12px;
+  border-bottom: 1px solid #e5ebf3;
+  text-align: center;
+}
+.vb-legacy .toy-follow-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #2f6fd0;
+  border-radius: 2px;
+  background: #2f6fd0;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  cursor: pointer;
+}
+.vb-legacy .toy-follow-btn.is-following {
+  background: #fff;
+  color: #5b6675;
+  border-color: #c9d3e0;
+}
+.vb-legacy .toy-follow-btn:focus-visible { outline: 2px solid #1b4c9b; outline-offset: 2px; }
+.vb-legacy .toy-follow-hint {
+  margin: 8px 0 0;
+  color: #727d8c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* 关注者留言 */
+.vb-legacy .toy-follow-note {
+  padding: 14px 16px;
+  border: 1px dashed #b9c7da;
+  background: #f7faff;
+}
+.vb-legacy .toy-follow-note h2 { margin-top: 0; }
+.vb-legacy .toy-follow-note p:last-child { margin-bottom: 0; }
+
+/* 结局页的"分享给朋友" */
+.vb-legacy .toy-share-line {
+  margin: 22px auto 0;
+  text-align: center;
+  font-size: 15px;
+}
+.vb-legacy .toy-share-line a {
+  display: inline-block;
+  min-height: 44px;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 面板底部的云存档状态 */
+.vb-sheet-foot { align-items: center; gap: 12px; }
+.vb-cloud { margin-right: auto; font-size: 13px; color: var(--chrome-muted); }

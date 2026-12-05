@@ -20,6 +20,7 @@ JS_FILES = [
     "core/i18n.js",
     "core/browser.js",
     "data/urls.js",
+    "data/toy-config.js",
     "data/legacy-links.js",
     "legacy/pages.js",
     "legacy/scripts.js",
@@ -32,6 +33,9 @@ JS_FILES = [
     "data/sites.js",
     "data/components.js",
     "platform/toy/storage.js",
+    "platform/toy/sdk.js",
+    "platform/toy/cloud.js",
+    "platform/toy/features.js",
     "platform/toy/scene.js",
     "platform/toy/legacy.js",
     "platform/toy/view.js",
@@ -39,7 +43,7 @@ JS_FILES = [
 ]
 CSS_FILES = ["platform/toy/style.css"] + sorted(
     str(p.relative_to(SRC)).replace("\\", "/") for p in (SRC / "platform/toy/themes").glob("*.css")
-) + ["platform/toy/legacy-fixes.css"]
+) + ["platform/toy/legacy-fixes.css", "platform/toy/features.css"]
 SHELL = "platform/toy/shell.html"
 
 # Toy 规定：入口 index.html 解压后不超过 1 MB，超出无法发布

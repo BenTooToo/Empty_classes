@@ -34,6 +34,28 @@ MOBILE_TEXT = {
     "点击鼠标左键继续": "轻触屏幕继续",
 }
 
+# Toy 平台规则：不能跳转站外、不能出现第三方收款（爱发电等）。
+# 作者的话里的站外链接改成平台动作（toy:home 个人主页 / toy:space B站空间 / toy:share 分享，
+# 由 platform/toy/features.js 处理），爱发电那一句去掉。
+TOY_LINKS = [
+    ('<a href="https://bentootoo.github.io/" target="_blank" rel="noopener noreferrer">个人主页</a>',
+     '<a href="toy:home">Toy 个人主页</a>'),
+    ('<a href="https://space.bilibili.com/224155770" target="_blank" rel="noopener noreferrer">B站账号</a>',
+     '<a href="toy:space">B站账号</a>'),
+    ('也请多多分享给身边的人', '也请多多<a href="toy:share">分享</a>给身边的人'),
+    ('如果你愿意支持我继续创作，也可以前往我的<a href="https://afdian.com/a/bentootoo" target="_blank" '
+     'rel="noopener noreferrer">爱发电主页</a>。', ''),
+]
+
+
+def patch_toy_links(html):
+    for old, new in TOY_LINKS:
+        html = html.replace(old, new)
+    if re.search(r'href="https?://', html):
+        sys.exit("页面里还有站外链接，Toy 平台不允许：" + re.search(r'href="https?://[^"]*', html).group(0))
+    return html
+
+
 # 体积大的 PNG 转成 WebP
 CONVERT_TO_WEBP = {"monitor-memo-note.png"}
 
@@ -97,6 +119,7 @@ def extract_page(path, base, names, used):
     body = rewrite_assets(body, names, used).strip()
     for old, new in MOBILE_TEXT.items():
         body = body.replace(old, new)
+    body = patch_toy_links(body)
     return {
         "base": base,
         "title": title,

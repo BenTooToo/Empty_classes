@@ -11,7 +11,9 @@ var VBI18n = (function () {
       notePlaceholder: '记点什么…', addNote: '添加', attachTo: '关联：',
       edit: '编辑', save: '保存', cancel: '取消', delete: '删除',
       favAdded: '已收藏', favRemoved: '已取消收藏', favUnavailable: '这个页面无法收藏',
-      language: '语言', submit: '提交', unknownAction: '操作无效'
+      language: '语言', submit: '提交', unknownAction: '操作无效',
+      cloudSynced: '云存档：已同步', cloudPending: '云存档：等待同步', cloudLimited: '云存档：服务器繁忙，稍后自动重试',
+      cloudNewer: '云存档：云端有更新的进度，重新打开游戏后载入'
     },
     fr: {
       address: 'Saisir une adresse ou rechercher', reload: 'Actualiser', back: 'Précédent', forward: 'Suivant', home: 'Accueil',
@@ -22,7 +24,9 @@ var VBI18n = (function () {
       notePlaceholder: 'Noter quelque chose…', addNote: 'Ajouter', attachTo: 'Liée à : ',
       edit: 'Modifier', save: 'Enregistrer', cancel: 'Annuler', delete: 'Supprimer',
       favAdded: 'Ajouté aux favoris', favRemoved: 'Retiré des favoris', favUnavailable: 'Impossible d’ajouter cette page',
-      language: 'Langue', submit: 'Envoyer', unknownAction: 'Action invalide'
+      language: 'Langue', submit: 'Envoyer', unknownAction: 'Action invalide',
+      cloudSynced: 'Sauvegarde en ligne : à jour', cloudPending: 'Sauvegarde en ligne : en attente', cloudLimited: 'Sauvegarde en ligne : serveur occupé, nouvel essai automatique',
+      cloudNewer: 'Sauvegarde en ligne : une progression plus récente sera chargée à la prochaine ouverture'
     },
     en: {
       address: 'Enter address or search', reload: 'Reload', back: 'Back', forward: 'Forward', home: 'Start page',
@@ -33,7 +37,9 @@ var VBI18n = (function () {
       notePlaceholder: 'Write something…', addNote: 'Add', attachTo: 'Linked to: ',
       edit: 'Edit', save: 'Save', cancel: 'Cancel', delete: 'Delete',
       favAdded: 'Bookmarked', favRemoved: 'Bookmark removed', favUnavailable: 'This page can’t be bookmarked',
-      language: 'Language', submit: 'Submit', unknownAction: 'Invalid action'
+      language: 'Language', submit: 'Submit', unknownAction: 'Invalid action',
+      cloudSynced: 'Cloud save: up to date', cloudPending: 'Cloud save: waiting to sync', cloudLimited: 'Cloud save: server busy, will retry automatically',
+      cloudNewer: 'Cloud save: newer progress will load next time you open the game'
     }
   };
 

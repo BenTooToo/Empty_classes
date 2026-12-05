@@ -6,6 +6,7 @@
 //   document.body / documentElement 指向页面根元素，原版加的 class、样式变量离开页面就消失
 //   计时器、事件监听在离开页面时全部清理
 // 原版页面里的 <a href> 也按文件名换成新网址；指向视频的下载链接改成直接播放。
+// toy: 开头的链接是平台动作（关注、个人主页、分享）；站外链接不打开（平台不允许跳转站外）。
 var VBLegacy = (function () {
   var sessionStore = {};
   var MEDIA_RE = /\.(mp4|webm|webp|png|jpe?g|gif|svg)$/i;
@@ -51,6 +52,8 @@ var VBLegacy = (function () {
     function resolve(href) {
       var raw = String(href || '');
       if (/^about:blank/i.test(raw)) return { url: 'about:blank' };
+      var toyAction = /^toy:([a-z-]+)$/i.exec(raw);   // 平台动作：关注、个人主页、分享（见 features.js）
+      if (toyAction) return { toy: toyAction[1].toLowerCase() };
       var u;
       try { u = new URL(raw, legacyHref); } catch (e) { return null; }
       var sameSite = u.origin === LEGACY_ORIGIN.slice(0, -1) || u.origin === window.location.origin;
@@ -65,7 +68,8 @@ var VBLegacy = (function () {
     function go(href, replace) {
       var target = resolve(href);
       if (!target) return;
-      if (target.external) { window.open(target.external, '_blank', 'noopener'); return; }
+      if (target.toy) { VBToyFeatures.action(target.toy, kit); return; }
+      if (target.external) return;   // Toy 平台不允许跳转站外，站外链接一律不打开
       if (target.media) { openMedia(target.media); return; }
       if (target.hash) { scrollToHash(target.hash); return; }
       alive = false;
@@ -234,9 +238,7 @@ var VBLegacy = (function () {
       removeEventListener: function (t, f, o) { unlisten(window, t, f, o); },
       gameI18n: i18nShim,
       open: function (href) {
-        var target = resolve(href);
-        if (target && target.external) window.open(target.external, '_blank', 'noopener');
-        else go(href, false);
+        go(href, false);
         return null;
       },
       close: function () {},
@@ -272,6 +274,7 @@ var VBLegacy = (function () {
     listen(window, 'resize', setVh);
 
     addPageIndex();
+    VBToyFeatures.decorate(file, root, kit);
 
     // ---------- 依次运行原版脚本 ----------
     def.scripts.forEach(function (key) {
